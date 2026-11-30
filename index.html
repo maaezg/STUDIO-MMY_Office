@@ -1795,7 +1795,7 @@
       var differs = (pad.value || "") !== (mine.text || "");
       if (!focused && differs) pad.value = mine.text || "";
       if (alertEl) {
-        var conflict = focused && differs && mine.by && mine.by !== me && (mine.at || 0) > 0;
+        var conflict = focused && differs && mine.by && mine.by !== me && (Number(mine.at) || 0) > 1000000000000;
         alertEl.hidden = !conflict;
       }
     }
