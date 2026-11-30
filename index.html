@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MMY">
+<meta name="description" content="MMY의 합동 비서실 — 여행, 결혼 준비, 그리고 함께 쓰는 메모.">
+<title>MMY · 합동 비서실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF7F0'/%3E%3Crect x='14' y='10' width='36' height='44' rx='18' fill='%23A9CFE9'/%3E%3Ccircle cx='25' cy='30' r='2.6' fill='%232C2A27'/%3E%3Ccircle cx='39' cy='30' r='2.6' fill='%232C2A27'/%3E%3Ccircle cx='32' cy='40' r='4' fill='none' stroke='%232C2A27' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FBF7F0;
+    --paper-2:#F5EEE3;
+    --card:#FFFDF8;
+    --ink:#211E1A;
+    --ink-2:#4B443B;
+    --muted:#8B8275;
+    --line:#E6DBCC;
+    --line-soft:#EFE6D8;
+    --sky:#7FB3D6;
+    --sky-soft:#EAF3FA;
+    --pickle:#A9BA72;
+    --pickle-soft:#F0F4E1;
+    --clay:#BF7050;
+    --clay-soft:#FAEBE3;
+    --gold:#C3A26A;
+    --r:16px;
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+           "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+    --serif:ui-serif, "Iowan Old Style", "AppleMyungjo", "Nanum Myeongjo", Georgia, serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 520px at 78% -12%, #FFFCF5 0%, rgba(255,252,245,0) 62%),
+      linear-gradient(180deg, #FCF8F1 0%, var(--paper) 42%, #FAF5EC 100%);
+    font-size:16px;
+    line-height:1.72;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,44px)}
+
+  /* ---------- header ---------- */
+  .top{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,247,240,.82);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.01em}
+  .brand b{font-weight:650}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--pickle);display:inline-block}
+  .brand .sep{color:var(--line);}
+  .top nav{display:flex;gap:2px}
+  .top nav a{
+    font-size:13px;color:var(--ink-2);text-decoration:none;padding:7px 11px;border-radius:9px;
+    transition:background .2s ease,color .2s ease;
+  }
+  .top nav a:hover{background:#F1E8DA}
+  .top nav a.is-on{color:var(--ink);background:#F0E6D6;font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(28px,5vw,64px) clamp(8px,2vw,18px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,52px);align-items:center}
+  .kicker{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin:0 0 18px;
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:var(--muted);opacity:.5}
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(2.35rem,5vw,3.5rem);
+    line-height:1.08;letter-spacing:-.035em;font-weight:600;
+    margin:0 0 20px;
+  }
+  h1 em{font-style:normal;color:var(--clay)}
+  .lede{font-size:clamp(15px,1.5vw,16.5px);color:var(--ink-2);margin:0 0 22px;max-width:44ch}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .facts li{
+    font-size:12.5px;color:var(--ink-2);background:#F7F0E4;border:1px solid var(--line-soft);
+    padding:5px 11px;border-radius:999px;
+  }
+  .facts b{font-weight:650;color:var(--ink)}
+  .hint{font-size:12.5px;color:var(--muted);margin:0}
+
+  /* ---------- room ---------- */
+  .room{position:relative}
+  .room svg{display:block;width:100%;height:auto;overflow:visible}
+  .prop{cursor:pointer;transition:filter .25s ease}
+  .prop:hover,.prop:focus-visible{filter:drop-shadow(0 7px 12px rgba(90,72,48,.26)) brightness(1.04);outline:none}
+  .prop:focus-visible{outline:2px solid var(--sky);outline-offset:6px;border-radius:10px}
+  .critter{animation:floaty 7s ease-in-out infinite}
+  #critter-j{animation-delay:-3.2s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+  @media (prefers-reduced-motion: reduce){.critter{animation:none}}
+  .svg-tip{
+    position:fixed;z-index:80;pointer-events:none;opacity:0;transform:translate(-50%,-140%);
+    background:#211E1A;color:#FBF7F0;font-size:12px;letter-spacing:0;line-height:1.4;
+    padding:7px 11px;border-radius:8px;white-space:nowrap;transition:opacity .16s ease;
+    box-shadow:0 8px 20px rgba(33,30,26,.22);
+  }
+  .svg-tip.is-on{opacity:1}
+  .legend{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 0;padding:0;list-style:none}
+  .legend button{
+    font:inherit;font-size:12.5px;color:var(--ink-2);background:transparent;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .legend button:hover{background:#F6EFE2;border-color:#DACDB9;color:var(--ink)}
+  .legend i{font-style:normal;color:var(--muted);margin-right:5px}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(38px,6vw,74px) 0}
+  .rule{border:0;border-top:1px solid var(--line);margin:0}
+  .sec-head{display:grid;grid-template-columns:108px minmax(0,1fr);gap:clamp(10px,2vw,24px);align-items:start;margin-bottom:clamp(20px,3vw,34px)}
+  .num{font-family:var(--serif);font-size:13px;color:var(--clay);letter-spacing:.12em;padding-top:12px;white-space:nowrap}
+  h2{
+    font-family:var(--serif);font-size:clamp(1.6rem,2.9vw,2.25rem);line-height:1.24;
+    letter-spacing:-.03em;font-weight:600;margin:0 0 8px;
+  }
+  .sec-sub{color:var(--ink-2);font-size:14.5px;margin:0;max-width:60ch}
+  .sec-meta{font-size:12.5px;color:var(--muted);margin:10px 0 0;letter-spacing:.02em}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+  .chip{
+    font:inherit;font-size:13px;color:var(--ink-2);background:#FFFDF8;border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;cursor:pointer;transition:all .2s ease;
+  }
+  .chip:hover{border-color:#D6C7B1}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#FBF7F0;border-color:var(--ink)}
+
+  .grid{display:grid;gap:14px;align-items:start}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:860px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:clamp(18px,2.4vw,26px);transition:opacity .28s ease,border-color .2s ease,transform .2s ease;
+  }
+  .card .tag{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+  }
+  .tag .pip{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+  .tag.stay .pip{background:var(--gold)}
+  .tag.food .pip{background:var(--pickle)}
+  .tag.when .pip{background:var(--clay)}
+  .card h3{font-size:17.5px;line-height:1.4;margin:0 0 8px;font-weight:650;letter-spacing:-.02em}
+  .card p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .card p + p{margin-top:8px}
+  .fine{font-size:12.5px;color:var(--muted);line-height:1.65}
+  .dim{opacity:.34}
+  .dim:hover{opacity:.78}
+
+  .kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+  .kv span{display:inline-flex;gap:6px;align-items:baseline}
+  .kv b{font-weight:600;color:var(--ink)}
+
+  /* stay compare */
+  .stay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media (max-width:760px){.stay-grid{grid-template-columns:minmax(0,1fr)}}
+  .stay{background:#FCF7EE;border:1px solid var(--line-soft);border-radius:13px;padding:16px 17px}
+  .stay h4{margin:0 0 2px;font-size:15px;font-weight:650;letter-spacing:-.02em}
+  .stay .price{font-family:var(--serif);font-size:20px;color:var(--clay);letter-spacing:-.02em}
+  .stay .price small{font-family:var(--sans);font-size:11.5px;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .stay ul{margin:10px 0 0;padding:0 0 0 15px;font-size:13px;color:var(--ink-2);line-height:1.66}
+  .stay li + li{margin-top:3px}
+  .stay .minus{color:#9A6A55}
+  .pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--sky-soft);color:#3F6A86;margin-left:6px;vertical-align:2px}
+
+  /* timeline */
+  .tl{list-style:none;margin:16px 0 0;padding:0 0 0 18px;border-left:1px solid var(--line)}
+  .tl li{position:relative;padding:0 0 14px 16px;font-size:14px;color:var(--ink-2)}
+  .tl li::before{content:"";position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;background:#FFFDF8;border:1.5px solid var(--line)}
+  .tl li.key::before{background:var(--clay);border-color:var(--clay)}
+  .tl li b{color:var(--ink);font-weight:600;display:block;font-size:13.5px}
+  .tl li.key b{color:var(--clay)}
+  .tl li:last-child{padding-bottom:0}
+
+  /* day plan */
+  .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  @media (max-width:860px){.days{grid-template-columns:minmax(0,1fr)}}
+  .day{border-top:2px solid var(--ink);padding-top:12px}
+  .day h4{margin:0 0 2px;font-size:13.5px;letter-spacing:.02em}
+  .day .date{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+  .day ul{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--ink-2)}
+  .day li{padding:5px 0;border-bottom:1px dotted var(--line-soft);display:flex;gap:8px}
+  .day li:last-child{border-bottom:0}
+  .day li em{font-style:normal;color:var(--muted);font-size:11.5px;min-width:38px;padding-top:2px}
+
+  /* checklist */
+  .check{list-style:none;margin:6px 0 0;padding:0}
+  .check li{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .check li:last-child{border-bottom:0}
+  .check input{position:absolute;opacity:0;width:0;height:0}
+  .check label{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:14.5px;color:var(--ink-2);flex:1;line-height:1.6}
+  .box{
+    width:18px;height:18px;border-radius:6px;border:1.5px solid #D9CAB4;background:#FFFDF8;
+    flex:0 0 auto;margin-top:2px;position:relative;transition:all .18s ease;
+  }
+  .check input:checked + .box, .check label.done .box{background:var(--pickle);border-color:var(--pickle)}
+  .box::after{
+    content:"";position:absolute;left:5.5px;top:2px;width:5px;height:9px;
+    border:solid #FFFDF8;border-width:0 2px 2px 0;transform:rotate(42deg);opacity:0;transition:opacity .18s ease;
+  }
+  .check input:checked + .box::after, .check label.done .box::after{opacity:1}
+  .check input:checked ~ .txt, .check label.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:#CFC3B0}
+  .check .del{
+    border:0;background:transparent;color:#C9BCA7;font-size:15px;line-height:1;cursor:pointer;
+    padding:4px 6px;border-radius:6px;
+  }
+  .check .del:hover{background:#F5EDE0;color:var(--clay)}
+  .add{display:flex;gap:8px;margin-top:14px}
+  .add input{
+    flex:1;font:inherit;font-size:14px;padding:10px 13px;border-radius:10px;
+    border:1px solid var(--line);background:#FFFDF8;color:var(--ink);
+    -webkit-appearance:none;appearance:none;
+  }
+  .add input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(127,179,214,.18)}
+  .add button{
+    font:inherit;font-size:13.5px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);
+    background:var(--ink);color:#FBF7F0;cursor:pointer;
+  }
+  .add button:active{transform:translateY(1px)}
+  .meter{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .bar{flex:1;height:4px;border-radius:999px;background:#EFE5D5;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--pickle);border-radius:999px;transition:width .35s ease}
+  .linkbtn{border:0;background:none;font:inherit;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+  .linkbtn:hover{color:var(--clay)}
+
+  /* memo pad */
+  .pad{
+    width:100%;min-height:232px;font:inherit;font-size:14.5px;line-height:1.85;color:var(--ink);
+    padding:16px 18px;border-radius:13px;border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(180deg, transparent 0 30px, #F1E8D9 30px 31px),
+      #FFFDF8;
+    resize:vertical;-webkit-appearance:none;
+  }
+  .pad:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(127,179,214,.16)}
+  .saved{font-size:12px;color:var(--muted);opacity:0;transition:opacity .3s ease;margin-left:8px}
+  .saved.is-on{opacity:1}
+
+  /* wedding */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stat{background:var(--card);padding:18px 18px 16px}
+  .stat dt{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .stat dd{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:-.02em;line-height:1.3}
+  .stat dd small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);letter-spacing:0;margin-top:3px}
+
+  .venue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:760px){.venue{grid-template-columns:minmax(0,1fr)}}
+  .v{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+  .v .rank{font-size:11px;letter-spacing:.12em;color:var(--clay);text-transform:uppercase}
+  .v h4{margin:6px 0 4px;font-size:15.5px;font-weight:650;letter-spacing:-.02em}
+  .v p{margin:0;font-size:13px;color:var(--ink-2)}
+  .v.todo .rank{color:var(--muted)}
+  .v.out{background:#FBF6EE}
+
+  .note{
+    margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--clay-soft);
+    font-size:13px;color:#7C4C36;line-height:1.7;
+  }
+  .note.sky{background:var(--sky-soft);color:#3D6480}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:34px 0 56px;font-size:12.5px;color:var(--muted)}
+  footer .fx{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer strong{color:var(--ink-2);font-weight:600}
+
+  .toTop{position:fixed;right:16px;bottom:20px;z-index:50;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,253,248,.92);color:var(--ink-2);font-size:15px;
+    display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .toTop.is-on{opacity:1;pointer-events:auto}
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .hero .room{order:-1}
+    .room svg{max-width:520px;margin:0 auto}
+    .sec-head{grid-template-columns:minmax(0,1fr)}
+    .num{padding-top:0;margin-bottom:6px}
+  }
+  section{scroll-margin-top:72px}
+  @media (min-width:881px){
+    section > .wrap > *:not(.sec-head){margin-left:132px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <b>MMY</b><span class="sep">/</span><span>합동 비서실</span>
+    </div>
+    <nav id="nav" aria-label="차례">
+      <a href="#busan">부산</a>
+      <a href="#wedding">웨딩</a>
+      <a href="#memo">메모</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">shared studio · 2026 winter</p>
+        <h1>둘만의<br><em>작은 비서실</em></h1>
+        <p class="lede">
+          여행 준비, 결혼 준비, 그리고 매일의 할 일까지.
+          두 사람의 피클이 한 방에서 같이 챙깁니다.
+          방 안의 소품을 눌러 보세요 — 그 이야기로 넘어갑니다.
+        </p>
+        <ul class="facts">
+          <li>12월 부산 2박 3일 · <b id="dday">D-25</b></li>
+          <li>숙소 선택 마감 <b>12/18</b></li>
+          <li>웨딩홀 투어 <b>2027년 1–2월</b></li>
+        </ul>
+        <p class="hint">소품에 마우스를 올리면 이름이, 누르면 그 이야기로 넘어갑니다 · 휴대폰에서는 눌러 주세요.</p>
+      </div>
+      <div class="room">
+        <svg id="room-svg" viewBox="-362 -252 832 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한 오프화이트 톤의 아이소메트릭 비서실. 책상에 두 캐릭터가 있고, 여행 캐리어·12월 달력·웨딩 액자·공동 메모 보드가 놓여 있습니다."><defs>
+<linearGradient id="wallR" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#F2EADC"/>
+</linearGradient>
+<linearGradient id="wallL" x1="1" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F4EDE1"/><stop offset="1" stop-color="#E9E0D0"/>
+</linearGradient>
+<linearGradient id="floorG" x1="0" y1="0" x2="0.6" y2="1">
+  <stop offset="0" stop-color="#FCF8F0"/><stop offset="1" stop-color="#F4EBDC"/>
+</linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#DDEFFA"/><stop offset="0.55" stop-color="#EDF6FC"/><stop offset="1" stop-color="#FBF7EC"/>
+</linearGradient>
+<linearGradient id="skyBody" x1="0" y1="0" x2="0.75" y2="1">
+  <stop offset="0" stop-color="#BEDCF1"/><stop offset="0.6" stop-color="#A9CFE9"/><stop offset="1" stop-color="#8FBBDA"/>
+</linearGradient>
+<linearGradient id="pickleBody" x1="0" y1="0" x2="0.8" y2="1">
+  <stop offset="0" stop-color="#CBDA8C"/><stop offset="0.6" stop-color="#BCCB7C"/><stop offset="1" stop-color="#A3B367"/>
+</linearGradient>
+</defs><g id="room">
+<polygon points="0.0,0.0 450.3,260.0 450.3,22.0 0.0,-238.0" fill="url(#wallR)" stroke="none" stroke-width="0" />
+<polygon points="0.0,0.0 -346.4,200.0 -346.4,-38.0 0.0,-238.0" fill="url(#wallL)" stroke="none" stroke-width="0" />
+<polygon points="4.3,-15.5 454.7,244.5 450.3,247.0 0.0,-13.0" fill="#E7DCCB" stroke="none" stroke-width="0" /><polygon points="0.0,0.0 450.3,260.0 450.3,247.0 0.0,-13.0" fill="#E3D7C5" stroke="none" stroke-width="0" /><polygon points="454.7,257.5 450.3,260.0 450.3,247.0 454.7,244.5" fill="#D8CAB5" stroke="none" stroke-width="0" />
+<polygon points="-4.3,-15.5 0.0,-13.0 -346.4,187.0 -350.7,184.5" fill="#E7DCCB" stroke="none" stroke-width="0" /><polygon points="-350.7,197.5 -346.4,200.0 -346.4,187.0 -350.7,184.5" fill="#DACDB9" stroke="none" stroke-width="0" /><polygon points="0.0,0.0 -346.4,200.0 -346.4,187.0 0.0,-13.0" fill="#CFC0A9" stroke="none" stroke-width="0" />
+<polygon points="0.0,0.0 450.3,260.0 103.9,460.0 -346.4,200.0" fill="url(#floorG)" stroke="none" stroke-width="0" />
+<line x1="-32.9" y1="19.0" x2="417.4" y2="279.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-65.8" y1="38.0" x2="384.5" y2="298.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-98.7" y1="57.0" x2="351.6" y2="317.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-131.6" y1="76.0" x2="318.7" y2="336.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-164.5" y1="95.0" x2="285.8" y2="355.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-197.5" y1="114.0" x2="252.9" y2="374.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-230.4" y1="133.0" x2="220.0" y2="393.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-263.3" y1="152.0" x2="187.1" y2="412.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-296.2" y1="171.0" x2="154.2" y2="431.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="-329.1" y1="190.0" x2="121.2" y2="450.0" stroke="#EFE5D4" stroke-width="1.1" opacity="0.9" stroke-linecap="round"/>
+<line x1="172.7" y1="118.7" x2="433.9" y2="269.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="139.8" y1="137.7" x2="401.0" y2="288.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="106.9" y1="156.7" x2="368.1" y2="307.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="74.0" y1="175.7" x2="335.2" y2="326.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="41.0" y1="194.7" x2="302.2" y2="345.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="8.1" y1="213.7" x2="269.3" y2="364.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="-24.8" y1="232.7" x2="236.4" y2="383.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="-57.7" y1="251.7" x2="203.5" y2="402.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="-90.6" y1="270.7" x2="170.6" y2="421.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="-123.5" y1="289.7" x2="137.7" y2="440.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<line x1="-156.4" y1="308.7" x2="104.8" y2="459.5" stroke="#F2E9D9" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+<polygon points="-10.4,101.4 246.0,249.4 77.9,346.4 -178.4,198.4" fill="#EADFCD" stroke="none" stroke-width="0" />
+<polygon points="-10.4,101.4 246.0,249.4 77.9,346.4 -178.4,198.4" fill="none" stroke="#DFD1B9" stroke-width="1.4" />
+<polygon points="-9.5,118.8 215.6,248.8 77.1,328.8 -148.1,198.8" fill="none" stroke="#E4D7C1" stroke-width="1" />
+</g>
+<g id="window">
+<polygon points="48.5,-48.0 211.3,46.0 211.3,-74.0 48.5,-168.0" fill="url(#sky)" stroke="none" stroke-width="0" />
+<line x1="129.9" y1="-1.0" x2="129.9" y2="-121.0" stroke="#EBDFCE" stroke-width="4" opacity="0.95" stroke-linecap="round"/>
+<line x1="48.5" y1="-108.0" x2="211.3" y2="-14.0" stroke="#EBDFCE" stroke-width="4" opacity="0.95" stroke-linecap="round"/>
+<circle cx="178.4" cy="-73.0" r="11" fill="#FBEBC9"/>
+<circle cx="178.4" cy="-73.0" r="18" fill="#FBEBC9" opacity="0.35"/>
+<polygon points="48.5,-48.0 211.3,46.0 211.3,-74.0 48.5,-168.0" fill="none" stroke="#E9DECB" stroke-width="8" />
+<polygon points="48.5,-57.0 225.2,45.0 218.2,49.0 41.6,-53.0" fill="#F3EBDE" stroke="none" stroke-width="0" /><polygon points="41.6,-46.0 218.2,56.0 218.2,49.0 41.6,-53.0" fill="#EFE6D6" stroke="none" stroke-width="0" /><polygon points="225.2,52.0 218.2,56.0 218.2,49.0 225.2,45.0" fill="#E2D6C2" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="128.2" cy="95.0" rx="74" ry="14" fill="#D9CAB4" opacity="0.55"/>
+<g id="cabinet">
+<polygon points="79.7,6.0 207.8,80.0 181.9,95.0 53.7,21.0" fill="#F8EBD8" stroke="none" stroke-width="0" /><polygon points="53.7,61.0 181.9,135.0 181.9,95.0 53.7,21.0" fill="#F1E1C9" stroke="none" stroke-width="0" /><polygon points="207.8,120.0 181.9,135.0 181.9,95.0 207.8,80.0" fill="#E4D2B6" stroke="none" stroke-width="0" />
+<line x1="53.7" y1="27.0" x2="181.9" y2="101.0" stroke="#DECAAD" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="117.8" y1="90.0" x2="117.8" y2="64.0" stroke="#DECAAD" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<circle cx="103.9" cy="69.0" r="1.9" fill="#C4AB86"/>
+<circle cx="143.8" cy="92.0" r="1.9" fill="#C4AB86"/>
+<polygon points="88.3,12.0 117.8,29.0 102.2,38.0 72.7,21.0" fill="#C9A183" stroke="none" stroke-width="0" /><polygon points="72.7,26.0 102.2,43.0 102.2,38.0 72.7,21.0" fill="#C9A183" stroke="none" stroke-width="0" /><polygon points="117.8,34.0 102.2,43.0 102.2,38.0 117.8,29.0" fill="#B08A6D" stroke="none" stroke-width="0" />
+<polygon points="89.2,11.5 115.2,26.5 102.2,34.0 76.2,19.0" fill="#AAB78F" stroke="none" stroke-width="0" /><polygon points="76.2,23.0 102.2,38.0 102.2,34.0 76.2,19.0" fill="#AAB78F" stroke="none" stroke-width="0" /><polygon points="115.2,30.5 102.2,38.0 102.2,34.0 115.2,26.5" fill="#93A078" stroke="none" stroke-width="0" />
+<polygon points="89.2,11.5 111.7,24.5 101.3,30.5 78.8,17.5" fill="#DDCFBB" stroke="none" stroke-width="0" /><polygon points="78.8,20.5 101.3,33.5 101.3,30.5 78.8,17.5" fill="#DDCFBB" stroke="none" stroke-width="0" /><polygon points="111.7,27.5 101.3,33.5 101.3,30.5 111.7,24.5" fill="#C9BAA4" stroke="none" stroke-width="0" />
+<polygon points="163.7,49.5 176.7,57.0 164.5,64.0 151.6,56.5" fill="#FFFDF8" stroke="none" stroke-width="0" /><polygon points="151.6,68.5 164.5,76.0 164.5,64.0 151.6,56.5" fill="#FAF5EC" stroke="none" stroke-width="0" /><polygon points="176.7,69.0 164.5,76.0 164.5,64.0 176.7,57.0" fill="#EDE2D2" stroke="none" stroke-width="0" />
+<line x1="163.7" y1="56.5" x2="163.7" y2="36.5" stroke="#8FA77C" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<ellipse cx="163.7" cy="34.5" rx="6" ry="3" fill="#93A97F"/>
+</g>
+<g class="prop" id="prop-memo" role="button" tabindex="0" data-target="#memo" data-label="공동 메모 보드" aria-label="공동 메모 보드">
+
+<polygon points="275.4,-37.0 403.6,37.0 398.4,40.0 270.2,-34.0" fill="#DAC9AC" stroke="none" stroke-width="0" /><polygon points="270.2,84.0 398.4,158.0 398.4,40.0 270.2,-34.0" fill="#EFE4CD" stroke="none" stroke-width="0" /><polygon points="403.6,155.0 398.4,158.0 398.4,40.0 403.6,37.0" fill="#D3C0A2" stroke="none" stroke-width="0" />
+<polygon points="285.8,69.0 311.8,84.0 311.8,58.0 285.8,43.0" fill="#CFE4F3" stroke="none" stroke-width="0" />
+<circle cx="293.6" cy="57.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="317.0,91.0 341.2,105.0 341.2,81.0 317.0,67.0" fill="#F7D9C7" stroke="none" stroke-width="0" />
+<circle cx="323.9" cy="81.0" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="346.4,102.0 372.4,117.0 372.4,91.0 346.4,76.0" fill="#E3EBCB" stroke="none" stroke-width="0" />
+<circle cx="354.2" cy="90.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="375.9,123.0 396.6,135.0 396.6,111.0 375.9,99.0" fill="#FAF1D4" stroke="none" stroke-width="0" />
+<circle cx="381.1" cy="112.0" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="287.5,32.0 311.8,46.0 311.8,22.0 287.5,8.0" fill="#F7D9C7" stroke="none" stroke-width="0" />
+<circle cx="294.4" cy="22.0" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="315.2,50.0 344.7,67.0 344.7,41.0 315.2,24.0" fill="#CFE4F3" stroke="none" stroke-width="0" />
+<circle cx="324.8" cy="39.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="348.1,71.0 370.7,84.0 370.7,60.0 348.1,47.0" fill="#DBE7C9" stroke="none" stroke-width="0" />
+<circle cx="354.2" cy="60.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="372.4,75.0 398.4,90.0 398.4,66.0 372.4,51.0" fill="#FBF3DA" stroke="none" stroke-width="0" />
+<circle cx="380.2" cy="65.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="289.3,-1.0 317.0,15.0 317.0,-7.0 289.3,-23.0" fill="#E3EBCB" stroke="none" stroke-width="0" />
+<circle cx="297.9" cy="-8.0" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="322.2,20.0 348.1,35.0 348.1,11.0 322.2,-4.0" fill="#F7D9C7" stroke="none" stroke-width="0" />
+<circle cx="330.0" cy="10.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<polygon points="355.1,35.0 391.4,56.0 391.4,36.0 355.1,15.0" fill="#CFE4F3" stroke="none" stroke-width="0" />
+<circle cx="368.1" cy="32.5" r="1.6" fill="#B4482F" opacity="0.8"/>
+<line x1="285.8" y1="-5.0" x2="289.3" y2="1.0" stroke="#7C8F55" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<line x1="289.3" y1="1.0" x2="296.2" y2="-5.0" stroke="#7C8F55" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+</g>
+<g class="prop" id="prop-cal" role="button" tabindex="0" data-target="#busan" data-filter="when" data-label="12월 달력 — 숙소 결정 마감" aria-label="12월 달력 — 숙소 결정 마감">
+
+<polygon points="-105.7,-123.0 -100.5,-120.0 -197.5,-64.0 -202.6,-67.0" fill="#F2E7D5" stroke="none" stroke-width="0" /><polygon points="-202.6,25.0 -197.5,28.0 -197.5,-64.0 -202.6,-67.0" fill="#E6D9C4" stroke="none" stroke-width="0" /><polygon points="-100.5,-28.0 -197.5,28.0 -197.5,-64.0 -100.5,-120.0" fill="#FFFDF8" stroke="none" stroke-width="0" />
+<polygon points="-100.5,-102.0 -197.5,-46.0 -197.5,-64.0 -100.5,-120.0" fill="#C97B5A" stroke="none" stroke-width="0" />
+<line x1="-119.5" y1="-25.0" x2="-119.5" y2="-91.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-138.6" y1="-14.0" x2="-138.6" y2="-80.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-157.6" y1="-3.0" x2="-157.6" y2="-69.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-176.7" y1="8.0" x2="-176.7" y2="-58.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-102.2" y1="-51.0" x2="-195.7" y2="3.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-102.2" y1="-67.0" x2="-195.7" y2="-13.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-102.2" y1="-83.0" x2="-195.7" y2="-29.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="-102.2" y1="-99.0" x2="-195.7" y2="-45.0" stroke="#E9DFCE" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<ellipse cx="-168.0" cy="-37.0" rx="5.5" ry="6.5" fill="none" stroke="#C97B5A" stroke-width="1.8"/>
+<circle cx="-168.0" cy="-37.0" r="1.7" fill="#C97B5A"/>
+</g>
+<ellipse cx="0.0" cy="51.0" rx="30" ry="11" fill="#D9CAB4" opacity="0.55"/>
+<polygon points="0.0,-10.0 41.6,14.0 0.0,38.0 -41.6,14.0" fill="#E4D3B8" stroke="none" stroke-width="0" /><polygon points="-41.6,48.0 0.0,72.0 0.0,38.0 -41.6,14.0" fill="#DCC9AC" stroke="none" stroke-width="0" /><polygon points="41.6,48.0 0.0,72.0 0.0,38.0 41.6,14.0" fill="#CFBA9B" stroke="none" stroke-width="0" />
+<ellipse cx="6.9" cy="-26.0" rx="22" ry="9.9" fill="#8FA77C" transform="rotate(-18 6.9 -26.0)" opacity="0.95"/>
+<ellipse cx="-15.6" cy="-47.0" rx="18" ry="8.1" fill="#8FA77C" transform="rotate(22 -15.6 -47.0)" opacity="0.95"/>
+<ellipse cx="3.5" cy="-38.0" rx="16" ry="7.2" fill="#8FA77C" transform="rotate(8 3.5 -38.0)" opacity="0.95"/>
+<ellipse cx="10.4" cy="-64.0" rx="15" ry="6.75" fill="#8FA77C" transform="rotate(-6 10.4 -64.0)" opacity="0.95"/>
+<ellipse cx="15.6" cy="-29.0" rx="14" ry="6.3" fill="#8FA77C" transform="rotate(30 15.6 -29.0)" opacity="0.95"/>
+<line x1="0.0" y1="14.0" x2="0.0" y2="-48.0" stroke="#7E9670" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<g class="prop" id="prop-wedding" role="button" tabindex="0" data-target="#wedding" data-label="웨딩 액자 — 2028년 봄" aria-label="웨딩 액자 — 2028년 봄">
+
+<ellipse cx="-246.8" cy="152.5" rx="44" ry="12" fill="#D9CAB4" opacity="0.55"/>
+<polygon points="-213.0,35.0 -205.2,39.5 -281.5,83.5 -289.3,79.0" fill="#F4EDE2" stroke="none" stroke-width="0" /><polygon points="-289.3,155.0 -281.5,159.5 -281.5,83.5 -289.3,79.0" fill="#FFFDF9" stroke="none" stroke-width="0" /><polygon points="-205.2,115.5 -281.5,159.5 -281.5,83.5 -205.2,39.5" fill="#E6DCCB" stroke="none" stroke-width="0" />
+<polygon points="-211.3,112.0 -275.4,149.0 -275.4,88.0 -211.3,51.0" fill="#FBF7F1" stroke="none" stroke-width="0" />
+<polygon points="-211.3,112.0 -275.4,149.0 -275.4,88.0 -211.3,51.0" fill="none" stroke="#DCCFB8" stroke-width="1" />
+<circle cx="-234.7" cy="84.5" r="7.2" fill="#B9CDDD"/>
+<path d="M -241.7 105.5 q 7 0 7 -4 l 0 16 q -7 0 -7 0 z" fill="#B9CDDD" opacity="0.85"/>
+<circle cx="-252.0" cy="92.5" r="7.8" fill="#C6D5E3"/>
+<path d="M -259.0 113.5 q 7 0 7 -4 l 0 16 q -7 0 -7 0 z" fill="#C6D5E3" opacity="0.85"/>
+<path d="M -242.5 111.0 c -4.4 -5.4 -11 1.2 0 8.8 c 11 -7.6 4.4 -14.2 0 -8.8 z" fill="#C97B5A" opacity="0.9"/>
+<ellipse cx="-279.7" cy="194.5" rx="18" ry="7" fill="#D9CAB4" opacity="0.55"/>
+<polygon points="-284.9,170.5 -260.7,184.5 -277.1,194.0 -301.4,180.0" fill="#EFE3D2" stroke="none" stroke-width="0" /><polygon points="-301.4,191.0 -277.1,205.0 -277.1,194.0 -301.4,180.0" fill="#F7EFE2" stroke="none" stroke-width="0" /><polygon points="-260.7,195.5 -277.1,205.0 -277.1,194.0 -260.7,184.5" fill="#DCCDB8" stroke="none" stroke-width="0" />
+<polygon points="-284.9,165.5 -258.9,180.5 -277.1,191.0 -303.1,176.0" fill="#F4E9D9" stroke="none" stroke-width="0" /><polygon points="-303.1,180.0 -277.1,195.0 -277.1,191.0 -303.1,176.0" fill="#FBF5EA" stroke="none" stroke-width="0" /><polygon points="-258.9,184.5 -277.1,195.0 -277.1,191.0 -258.9,180.5" fill="#E1D3BE" stroke="none" stroke-width="0" />
+<ellipse cx="-280.6" cy="177.0" rx="5.4" ry="3.2" fill="none" stroke="#C9A96A" stroke-width="2"/>
+</g>
+<ellipse cx="86.6" cy="221.0" rx="96" ry="26" fill="#D6C6AE" opacity="0.45"/>
+<g id="desk">
+<polygon points="52.0,114.0 181.9,189.0 126.4,221.0 -3.5,146.0" fill="#F7E8D3" stroke="none" stroke-width="0" /><polygon points="-3.5,192.0 126.4,267.0 126.4,221.0 -3.5,146.0" fill="#E9D5B9" stroke="none" stroke-width="0" /><polygon points="181.9,235.0 126.4,267.0 126.4,221.0 181.9,189.0" fill="#DDC7A9" stroke="none" stroke-width="0" />
+<line x1="6.9" y1="168.0" x2="6.9" y2="190.0" stroke="#D8C3A4" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="6.9" y1="168.0" x2="117.8" y2="232.0" stroke="#D8C3A4" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<circle cx="91.8" cy="227.0" r="2" fill="#C4AB86"/>
+<polygon points="55.4,133.0 97.0,157.0 71.0,172.0 29.4,148.0" fill="#DCD6CA" stroke="none" stroke-width="0" /><polygon points="29.4,151.0 71.0,175.0 71.0,172.0 29.4,148.0" fill="#E7E2D7" stroke="none" stroke-width="0" /><polygon points="97.0,160.0 71.0,175.0 71.0,172.0 97.0,157.0" fill="#CFC7B9" stroke="none" stroke-width="0" />
+<polygon points="52.8,135.5 89.2,156.5 78.8,136.5 42.4,115.5" fill="#C6BFB2" stroke="none" stroke-width="0" />
+<polygon points="54.6,135.5 85.7,153.5 77.9,137.0 46.8,119.0" fill="#BFD6E6" stroke="none" stroke-width="0" />
+<polygon points="54.6,135.5 85.7,153.5 82.3,146.5 51.1,128.5" fill="#D3E4EE" stroke="none" stroke-width="0" />
+<polygon points="102.2,167.0 138.6,188.0 114.3,202.0 77.9,181.0" fill="#C9A183" stroke="none" stroke-width="0" /><polygon points="77.9,185.0 114.3,206.0 114.3,202.0 77.9,181.0" fill="#C9A183" stroke="none" stroke-width="0" /><polygon points="138.6,192.0 114.3,206.0 114.3,202.0 138.6,188.0" fill="#B08A6D" stroke="none" stroke-width="0" />
+<polygon points="102.2,166.0 136.8,186.0 114.3,199.0 79.7,179.0" fill="#AAB78F" stroke="none" stroke-width="0" /><polygon points="79.7,183.0 114.3,203.0 114.3,199.0 79.7,179.0" fill="#AAB78F" stroke="none" stroke-width="0" /><polygon points="136.8,190.0 114.3,203.0 114.3,199.0 136.8,186.0" fill="#93A078" stroke="none" stroke-width="0" />
+<polygon points="102.2,166.0 135.1,185.0 114.3,197.0 81.4,178.0" fill="#DDCFBB" stroke="none" stroke-width="0" /><polygon points="81.4,181.0 114.3,200.0 114.3,197.0 81.4,178.0" fill="#DDCFBB" stroke="none" stroke-width="0" /><polygon points="135.1,188.0 114.3,200.0 114.3,197.0 135.1,185.0" fill="#C9BAA4" stroke="none" stroke-width="0" />
+<polygon points="126.4,191.0 138.6,198.0 126.4,205.0 114.3,198.0" fill="#FFFDF8" stroke="none" stroke-width="0" /><polygon points="114.3,210.0 126.4,217.0 126.4,205.0 114.3,198.0" fill="#FBF6EE" stroke="none" stroke-width="0" /><polygon points="138.6,210.0 126.4,217.0 126.4,205.0 138.6,198.0" fill="#EDE4D6" stroke="none" stroke-width="0" />
+<path d="M 132.5 205.5 q 8 2 0 9" fill="none" stroke="#E7DCCC" stroke-width="2"/>
+</g>
+<ellipse cx="34.6" cy="235.0" rx="24" ry="9" fill="#D6C6AE" opacity="0.45"/>
+<g id="stool">
+<polygon points="34.6,189.0 64.1,206.0 38.1,221.0 8.7,204.0" fill="#EDE0C9" stroke="none" stroke-width="0" /><polygon points="8.7,209.0 38.1,226.0 38.1,221.0 8.7,204.0" fill="#DFCEB2" stroke="none" stroke-width="0" /><polygon points="64.1,211.0 38.1,226.0 38.1,221.0 64.1,206.0" fill="#D2BF9F" stroke="none" stroke-width="0" />
+<polygon points="34.6,197.0 37.7,198.7 34.6,200.5 31.6,198.7" fill="#D8C6A9" stroke="none" stroke-width="0" /><polygon points="31.6,222.7 34.6,224.5 34.6,200.5 31.6,198.7" fill="#CDB998" stroke="none" stroke-width="0" /><polygon points="37.7,222.7 34.6,224.5 34.6,200.5 37.7,198.7" fill="#C2AD8B" stroke="none" stroke-width="0" />
+<polygon points="54.6,208.5 57.6,210.2 54.6,212.0 51.5,210.2" fill="#D8C6A9" stroke="none" stroke-width="0" /><polygon points="51.5,234.2 54.6,236.0 54.6,212.0 51.5,210.2" fill="#CDB998" stroke="none" stroke-width="0" /><polygon points="57.6,234.2 54.6,236.0 54.6,212.0 57.6,210.2" fill="#C2AD8B" stroke="none" stroke-width="0" />
+<polygon points="18.2,206.5 21.2,208.2 18.2,210.0 15.2,208.2" fill="#D8C6A9" stroke="none" stroke-width="0" /><polygon points="15.2,232.2 18.2,234.0 18.2,210.0 15.2,208.2" fill="#CDB998" stroke="none" stroke-width="0" /><polygon points="21.2,232.2 18.2,234.0 18.2,210.0 21.2,208.2" fill="#C2AD8B" stroke="none" stroke-width="0" />
+<polygon points="38.1,218.0 41.1,219.7 38.1,221.5 35.1,219.7" fill="#D8C6A9" stroke="none" stroke-width="0" /><polygon points="35.1,243.7 38.1,245.5 38.1,221.5 35.1,219.7" fill="#CDB998" stroke="none" stroke-width="0" /><polygon points="41.1,243.7 38.1,245.5 38.1,221.5 41.1,219.7" fill="#C2AD8B" stroke="none" stroke-width="0" />
+</g>
+<g class="prop" id="prop-trip" role="button" tabindex="0" data-target="#busan" data-label="여행 캐리어 — 12월 부산" aria-label="여행 캐리어 — 12월 부산">
+
+<ellipse cx="163.7" cy="345.5" rx="32" ry="10" fill="#D9CAB4" opacity="0.55"/>
+<polygon points="161.1,265.0 200.9,288.0 171.5,305.0 131.6,282.0" fill="#CF9468" stroke="none" stroke-width="0" /><polygon points="131.6,332.0 171.5,355.0 171.5,305.0 131.6,282.0" fill="#C08557" stroke="none" stroke-width="0" /><polygon points="200.9,338.0 171.5,355.0 171.5,305.0 200.9,288.0" fill="#B0784E" stroke="none" stroke-width="0" />
+<polygon points="161.1,269.0 197.5,290.0 171.5,305.0 135.1,284.0" fill="#DB9F71" stroke="none" stroke-width="0" /><polygon points="135.1,330.0 171.5,351.0 171.5,305.0 135.1,284.0" fill="#CF9468" stroke="none" stroke-width="0" /><polygon points="197.5,336.0 171.5,351.0 171.5,305.0 197.5,290.0" fill="#B9805A" stroke="none" stroke-width="0" />
+<line x1="136.0" y1="330.5" x2="136.0" y2="284.5" stroke="#9C683F" stroke-width="5" opacity="0.45" stroke-linecap="round"/>
+<line x1="136.0" y1="308.5" x2="170.6" y2="328.5" stroke="#9C683F" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+<path d="M 161.9 278.5 q 0 -12 14 -12" fill="none" stroke="#9C683F" stroke-width="2.4"/>
+<circle cx="136.8" cy="336.0" r="3" fill="#8E6A46"/>
+<circle cx="169.7" cy="355.0" r="3" fill="#8E6A46"/>
+<rect x="152.4" y="314.0" width="9" height="12" rx="2" fill="#FBF4E6" stroke="#D8C7AC" stroke-width="1"/>
+</g>
+<g class="critter" id="critter-bubbu"><ellipse cx="-90.1" cy="197.0" rx="38" ry="10" fill="#D5C6B0" opacity="0.55"/><rect x="-111.1" y="187.0" width="24" height="11" rx="5.5" fill="#8FB9DA"/><rect x="-91.1" y="187.0" width="24" height="11" rx="5.5" fill="#8FB9DA"/><rect x="-133.1" y="100.0" width="86" height="92" rx="42" fill="url(#skyBody)"/><ellipse cx="-90.1" cy="161.0" rx="25" ry="19" fill="#EAF4FC" opacity="0.9"/><rect x="-142.1" y="128.0" width="13" height="27" rx="6.5" fill="#9AC3E1"/><rect x="-51.1" y="128.0" width="13" height="27" rx="6.5" fill="#9AC3E1"/><line x1="-95.6" y1="143.0" x2="-84.6" y2="143.0" stroke="#2C2A27" stroke-width="2.4" stroke-linecap="round"/><circle cx="-90.1" cy="152.0" r="5" fill="none" stroke="#2C2A27" stroke-width="2.4"/><circle cx="-107.1" cy="130.0" r="3.5" fill="#2C2A27"/><circle cx="-73.1" cy="130.0" r="3.5" fill="#2C2A27"/><ellipse cx="-117.1" cy="140.0" rx="6" ry="3.4" fill="#F0AE97" opacity="0.55"/><ellipse cx="-63.1" cy="140.0" rx="6" ry="3.4" fill="#F0AE97" opacity="0.55"/><path d="M -52.1 98.0 l 2.4 5 5 2.4 -5 2.4 -2.4 5 -2.4 -5 -5 -2.4 5 -2.4 z" fill="#F7F2E6" opacity="0.95"/></g>
+<g class="critter" id="critter-j"><ellipse cx="107.4" cy="327.0" rx="32" ry="9" fill="#D5C6B0" opacity="0.55"/><rect x="88.4" y="317.0" width="22" height="10" rx="5" fill="#9FAF62"/><rect x="105.4" y="317.0" width="22" height="10" rx="5" fill="#9FAF62"/><path d="M 107.4 220.0 q -32 0 -32 34 q 0 66 32 66 q 32 0 32 -66 q 0 -34 -32 -34 z" fill="url(#pickleBody)"/><circle cx="87.4" cy="246.0" r="3.2" fill="#A9B96A" opacity="0.75"/><circle cx="123.4" cy="238.0" r="2.6" fill="#A9B96A" opacity="0.75"/><circle cx="83.4" cy="280.0" r="2.4" fill="#A9B96A" opacity="0.75"/><circle cx="129.4" cy="290.0" r="3" fill="#A9B96A" opacity="0.75"/><circle cx="93.4" cy="302.0" r="2.2" fill="#A9B96A" opacity="0.75"/><ellipse cx="107.4" cy="284.0" rx="17" ry="22" fill="#D9E3AB" opacity="0.75"/><path d="M 106.4 221.0 q -9 -14 2 -18 q 7 6 -2 18 z" fill="#8FA75A"/><rect x="63.4" y="262.0" width="12" height="24" rx="6" fill="#AEBE70"/><rect x="139.4" y="236.0" width="12" height="24" rx="6" fill="#AEBE70" transform="rotate(-28 145.4 260.0)"/><circle cx="95.4" cy="252.0" r="3.3" fill="#2C2A27"/><circle cx="119.4" cy="252.0" r="3.3" fill="#2C2A27"/><path d="M 101.4 262.0 q 6 6 12 0" fill="none" stroke="#2C2A27" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="87.4" cy="260.0" rx="5.4" ry="3" fill="#EFA892" opacity="0.5"/><ellipse cx="127.4" cy="260.0" rx="5.4" ry="3" fill="#EFA892" opacity="0.5"/></g></svg>
+        <ul class="legend" aria-label="방 안의 소품">
+          <li><button type="button" data-target="#busan" data-filter="all"><i>01</i>여행 캐리어</button></li>
+          <li><button type="button" data-target="#busan" data-filter="when"><i>02</i>12월 달력</button></li>
+          <li><button type="button" data-target="#wedding"><i>03</i>웨딩 액자</button></li>
+          <li><button type="button" data-target="#memo"><i>04</i>메모 보드</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 01 부산 ================= -->
+  <hr class="rule">
+  <section id="busan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">01 — 여행</div>
+        <div>
+          <h2>12월 부산, 2박 3일</h2>
+          <p class="sec-sub">
+            결혼식 가는 길에 붙인 짧은 휴가. 기차와 저녁은 이미 잡혔고,
+            이제 숙소 한 곳만 정하면 됩니다.
+          </p>
+          <p class="sec-meta">2026.12.25 금 – 12.27 일 · 2박 3일 · 둘이서</p>
+        </div>
+      </div>
+
+      <div class="chips" role="group" aria-label="부산 항목 필터">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-f="when" aria-pressed="false">일정</button>
+        <button class="chip" type="button" data-f="stay" aria-pressed="false">숙소</button>
+        <button class="chip" type="button" data-f="food" aria-pressed="false">먹거리·갈 곳</button>
+      </div>
+
+      <div class="grid g2" id="busan-cards">
+        <article class="card" data-cat="when">
+          <span class="tag when"><span class="pip"></span>이동 · 예매 완료</span>
+          <h3>KTX 왕복, 나란히 앉아</h3>
+          <p>12/25 낮에 서울에서 출발해 부산으로, 12/27 낮에 다시 서울로. 두 사람 좌석은 붙여서, 진행 방향 기준 창가 쪽으로 잡아 두었습니다.</p>
+          <div class="kv">
+            <span>2인 왕복 <b>약 21만 원</b></span>
+            <span>구간 <b>서울역 ↔ 부산역</b></span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stay">
+          <span class="tag stay"><span class="pip"></span>숙소 · 결정 대기</span>
+          <h3>두 곳 중 한 곳, 12/18까지</h3>
+          <p>12/25–27, 2박 · 성인 2명. 두 건 모두 <b>12/22 00:00 전 무료취소</b>, <b>12/20 자동결제</b> 조건이라 하나를 고르고 나머지를 풀면 됩니다.</p>
+          <div class="stay-grid">
+            <div class="stay">
+              <h4>L7 해운대 <span class="pill">신축</span></h4>
+              <div class="price">69만 원대 <small>/ 2박</small></div>
+              <ul>
+                <li>타운뷰 킹 · 30㎡ · 10–19층</li>
+                <li>2024년 오픈 · 분리형 욕실</li>
+                <li>겨울 루프탑 온수풀·자쿠지·사우나</li>
+                <li class="minus">욕조 없음 · 주차 유료(기계식)</li>
+              </ul>
+            </div>
+            <div class="stay">
+              <h4>신라스테이 해운대</h4>
+              <div class="price">74만 원대 <small>/ 2박</small></div>
+              <ul>
+                <li>프리미어 딜럭스 시티뷰 · 29㎡ · 고층</li>
+                <li>욕조 · 무료 주차 · 무료 미니바</li>
+                <li>록시땅 어메니티</li>
+                <li class="minus">2017년 오픈 · 겨울엔 루프탑 풀 미운영</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="when">
+          <span class="tag when"><span class="pip"></span>12/26 토요일</span>
+          <h3>낮엔 결혼식, 밤엔 조개구이</h3>
+          <p>12/26 토요일 낮 12시, 부산 기장에서 지인 결혼식. 예식이 끝나면 해운대로 돌아와 <b>19:00 조개구이</b> 저녁을 먹습니다 — 예약 완료, 예약금 없는 일반 예약이라 일정이 밀리면 앱에서 바로 옮길 수 있습니다.</p>
+        </article>
+
+        <article class="card" data-cat="food">
+          <span class="tag food"><span class="pip"></span>가볼 곳</span>
+          <h3>바다를 따라 하루</h3>
+          <p>해운대에서 시작해 송정·청사포로, 스카이캡슐 타고 미포로 돌아오는 코스. 다음 날은 광안리와 전포에서 느긋하게.</p>
+          <div class="kv">
+            <span>해운대 해변</span><span>송정 · 청사포</span><span>스카이캡슐</span>
+            <span>광안리 야경</span><span>전포 카페</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card" data-cat="when">
+          <span class="tag when"><span class="pip"></span>일차별</span>
+          <h3>사흘의 순서</h3>
+          <div class="days">
+            <div class="day">
+              <div class="date">DAY 1 · 12.25 금</div>
+              <h4>서울 → 부산</h4>
+              <ul>
+                <li><em>낮</em><span>서울역 출발</span></li>
+                <li><em>오후</em><span>부산 도착 · 숙소 체크인</span></li>
+                <li><em>저녁</em><span>해운대 산책 · 첫 끼</span></li>
+              </ul>
+            </div>
+            <div class="day">
+              <div class="date">DAY 2 · 12.26 토</div>
+              <h4>결혼식 그리고 바다</h4>
+              <ul>
+                <li><em>12:00</em><span>기장 · 결혼식</span></li>
+                <li><em>오후</em><span>송정 · 청사포</span></li>
+                <li><em>19:00</em><span>조개구이 저녁</span></li>
+              </ul>
+            </div>
+            <div class="day">
+              <div class="date">DAY 3 · 12.27 일</div>
+              <h4>부산 → 서울</h4>
+              <ul>
+                <li><em>아침</em><span>광안리 아침 산책</span></li>
+                <li><em>낮</em><span>부산역 출발</span></li>
+                <li><em>오후</em><span>서울 도착</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-cat="when">
+          <span class="tag when"><span class="pip"></span>준비물</span>
+          <h3>가방에 넣을 것</h3>
+          <p class="fine">체크는 연 브라우저에 저장됩니다.</p>
+          <ul class="check" data-list="trip" id="trip-check"></ul>
+          <div class="meter"><span id="trip-count">0 / 0</span><span class="bar"><i id="trip-bar"></i></span></div>
+          <div class="add">
+            <input type="text" id="trip-add" placeholder="준비물 추가" maxlength="40" aria-label="준비물 추가">
+            <button type="button" id="trip-add-btn">추가</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="stay" style="margin-top:14px">
+        <span class="tag stay"><span class="pip"></span>결정 타임라인</span>
+        <h3>숙소, 이 순서로 정리됩니다</h3>
+        <ul class="tl">
+          <li class="key"><b>12/18 금 10:00 — 선택</b>두 곳 중 마음에 드는 한 곳을 고릅니다.</li>
+          <li><b>12/20 일 — 자동결제</b>고른 숙소의 2박 요금이 결제됩니다.</li>
+          <li><b>12/22 화 00:00 — 무료취소 마감</b>이 시각이 지나면 취소 수수료가 붙습니다. 안 쓰는 예약은 이날까지 정리.</li>
+          <li><b>12/25 금 — 체크인</b>예약 확인서를 캡처해 두면 데스크에서 편합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 웨딩 ================= -->
+  <hr class="rule">
+  <section id="wedding">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">02 — 결혼 준비</div>
+        <div>
+          <h2>2028년 봄, 우리의 결혼식</h2>
+          <p class="sec-sub">
+            아직 1년 반 남았지만 성수기 홀만은 지금 움직입니다.
+            지금 할 일은 딱 하나 — 투어 갈 세 곳을 고르는 것.
+          </p>
+          <p class="sec-meta">D-16개월 · 다음 단계: 2027년 1–2월 투어</p>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>시기</dt><dd>2028년 3–4월<small>성수기</small></dd></div>
+        <div class="stat"><dt>하객</dt><dd>250–300명<small>예상</small></dd></div>
+        <div class="stat"><dt>총예산</dt><dd>5–6천만 원<small>신혼여행 포함 · 집 제외</small></dd></div>
+        <div class="stat"><dt>홀 예산</dt><dd>2,500–3,300만<small>총예산에서 역산</small></dd></div>
+      </dl>
+
+      <p class="sec-sub" style="margin-bottom:16px">
+        분위기는 깔끔한 화이트 톤, 미니멀하게. 야외홀은 <b>비 왔을 때 실내로 바꿀 수 있는지</b>까지 확인하고 넣습니다.
+      </p>
+
+      <div class="venue">
+        <div class="v">
+          <div class="rank">투어 1순위</div>
+          <h4>더채플앳청담</h4>
+          <p>청담 · 실내 · 화이트 톤. 채플 분위기의 단정한 홀.</p>
+        </div>
+        <div class="v">
+          <div class="rank">투어 1순위</div>
+          <h4>아펠가모 선릉</h4>
+          <p>선릉 · 실내 · 접근성 좋은 대형 홀.</p>
+        </div>
+        <div class="v todo">
+          <div class="rank">더 볼 곳</div>
+          <h4>소노펠리체 컨벤션 · 아펠가모 반포 · 더채플앳논현</h4>
+          <p>화이트 돔 계열로 비교해 볼 후보.</p>
+        </div>
+        <div class="v todo">
+          <div class="rank">야외 후보</div>
+          <h4>스테이지28 메모리가든 · 마리나파크</h4>
+          <p>우천 시 실내 대체 가능 여부를 먼저 질문.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        참고 — 청담 드레스가든은 하객 250–400명 기준 홀 비용만 4,500만~6,800만 원대라
+        지금 예산으로는 어렵습니다. 좋아하는 분위기의 기준점으로만 봐 둡니다.
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <span class="tag"><span class="pip"></span>다음 단계</span>
+        <h3>투어 전에 정리할 것</h3>
+        <ul class="check" data-list="wed" id="wed-check"></ul>
+        <div class="meter"><span id="wed-count">0 / 0</span><span class="bar"><i id="wed-bar"></i></span></div>
+        <div class="add">
+          <input type="text" id="wed-add" placeholder="할 일 추가" maxlength="40" aria-label="웨딩 할 일 추가">
+          <button type="button" id="wed-add-btn">추가</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 메모 ================= -->
+  <hr class="rule">
+  <section id="memo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">03 — 메모</div>
+        <div>
+          <h2>공동 메모 &amp; 체크리스트</h2>
+          <p class="sec-sub">
+            떠오를 때 적어 두는 자리. 여행 준비물, 웨딩 할 일, 그리고 그냥 하고 싶은 말.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <span class="tag"><span class="pip"></span>둘의 메모</span>
+          <h3>하고 싶은 것, 사야 할 것</h3>
+          <p class="fine" style="margin-bottom:12px">적으면 자동으로 저장됩니다. <span class="saved" id="memo-saved">저장됨</span></p>
+          <textarea class="pad" id="memo-pad" placeholder="예)&#10;· 부산에서 사 올 것 — 해운대 빵집&#10;· 웨딩홀 투어 때 물어볼 것 — 주차 대수&#10;· 12월에 같이 보고 싶은 것"></textarea>
+        </div>
+
+        <div class="card">
+          <span class="tag"><span class="pip"></span>빠른 체크</span>
+          <h3>이번 주에 할 일</h3>
+          <ul class="check" data-list="week" id="week-check"></ul>
+          <div class="meter"><span id="week-count">0 / 0</span><span class="bar"><i id="week-bar"></i></span></div>
+          <div class="add">
+            <input type="text" id="week-add" placeholder="할 일 추가" maxlength="40" aria-label="이번 주 할 일 추가">
+            <button type="button" id="week-add-btn">추가</button>
+          </div>
+          <p class="fine" style="margin-top:16px">
+            체크와 메모는 <b>지금 연 브라우저에만</b> 저장됩니다. 다른 기기에서 열면 따로 저장되니,
+            서로에게 꼭 보여야 하는 건 직접 한 번 더 알려 주세요.
+          </p>
+          <p style="margin-top:14px"><button class="linkbtn" type="button" id="reset-all">이 브라우저의 기록 모두 지우기</button></p>
+        </div>
+      </div>
+
+      <div class="note sky" style="margin-top:14px">
+        이 페이지에는 이름·연락처·예약번호 같은 개인정보를 두지 않습니다.
+        링크를 아는 사람은 열 수 있는 공개 페이지이고, 검색엔진에는 노출되지 않도록 설정해 두었습니다.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fx">
+    <div>
+      <strong>MMY · 합동 비서실</strong><br>
+      두 사람의 피클이 함께 관리하는 페이지입니다.
+    </div>
+    <div>
+      2026.11 · noindex · robots.txt<br>
+      <span style="color:#B3A995">made with 🥒</span>
+    </div>
+  </div>
+</footer>
+
+<button class="toTop" id="toTop" type="button" aria-label="맨 위로">↑</button>
+<div class="svg-tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "mj-studio.v1";
+
+  /* ---------- storage ---------- */
+  function load() {
+    try { return JSON.parse(localStorage.getItem(NS) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function save(data) {
+    try { localStorage.setItem(NS, JSON.stringify(data)); } catch (e) {}
+  }
+  var store = load();
+  if (!store.lists) store.lists = {};
+  if (!store.notes) store.notes = {};
+
+  var DEFAULTS = {
+    trip: ["KTX 표 캡처", "숙소 예약 확인서", "결혼식 복장", "우산", "보조배터리",
+           "상비약", "캐리어", "조개구이 예약 확인"],
+    wed: ["투어 갈 세 곳 정하기", "예식 시간대(낮/저녁) 정하기",
+          "우천 대체 플랜 질문지 만들기", "세 곳 견적 비교표 만들기",
+          "스드메는 2027년 하반기부터"],
+    week: ["12/18까지 숙소 한 곳 고르기", "12/20 자동결제 확인", "12/22 무료취소 마감 확인",
+           "부산 갈 곳 세 군데만 추리기"]
+  };
+
+  function listOf(key) {
+    if (!Array.isArray(store.lists[key])) {
+      store.lists[key] = DEFAULTS[key].map(function (t) { return { t: t, d: false }; });
+      save(store);
+    }
+    return store.lists[key];
+  }
+
+  /* ---------- checklist rendering ---------- */
+  function renderList(key) {
+    var ul = document.getElementById(key + "-check");
+    if (!ul) return;
+    var items = listOf(key);
+    ul.innerHTML = "";
+    items.forEach(function (item, i) {
+      var li = document.createElement("li");
+      var id = key + "-c" + i;
+      li.innerHTML =
+        '<input type="checkbox" id="' + id + '"' + (item.d ? " checked" : "") + '>' +
+        '<label for="' + id + '" class="' + (item.d ? "done" : "") + '">' +
+          '<span class="box" aria-hidden="true"></span><span class="txt"></span>' +
+        '</label>' +
+        '<button class="del" type="button" aria-label="삭제">✕</button>';
+      li.querySelector(".txt").textContent = item.t;
+      var cb = li.querySelector("input");
+      cb.addEventListener("change", function () {
+        items[i].d = cb.checked;
+        li.querySelector("label").classList.toggle("done", cb.checked);
+        save(store); meter(key);
+      });
+      li.querySelector(".del").addEventListener("click", function () {
+        items.splice(i, 1); save(store); renderList(key);
+      });
+      ul.appendChild(li);
+    });
+    meter(key);
+  }
+
+  function meter(key) {
+    var items = listOf(key);
+    var done = items.filter(function (x) { return x.d; }).length;
+    var c = document.getElementById(key + "-count");
+    var b = document.getElementById(key + "-bar");
+    if (c) c.textContent = done + " / " + items.length;
+    if (b) b.style.width = items.length ? (done / items.length * 100) + "%" : "0%";
+  }
+
+  ["trip", "wed", "week"].forEach(function (key) {
+    renderList(key);
+    var input = document.getElementById(key + "-add");
+    var btn = document.getElementById(key + "-add-btn");
+    function add() {
+      var v = (input.value || "").trim();
+      if (!v) return;
+      listOf(key).push({ t: v, d: false });
+      input.value = ""; save(store); renderList(key);
+    }
+    btn.addEventListener("click", add);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); add(); }
+    });
+  });
+
+  /* ---------- memo pad ---------- */
+  var pad = document.getElementById("memo-pad");
+  var savedTag = document.getElementById("memo-saved");
+  pad.value = store.notes.pad || "";
+  var t = null;
+  pad.addEventListener("input", function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      store.notes.pad = pad.value;
+      save(store);
+      savedTag.classList.add("is-on");
+      setTimeout(function () { savedTag.classList.remove("is-on"); }, 1400);
+    }, 420);
+  });
+
+  document.getElementById("reset-all").addEventListener("click", function () {
+    if (!window.confirm("이 브라우저에 저장된 체크와 메모를 모두 지울까요?")) return;
+    try { localStorage.removeItem(NS); } catch (e) {}
+    window.location.reload();
+  });
+
+  /* ---------- filters ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#busan .chip"));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll("#busan [data-cat]"));
+  function applyFilter(f) {
+    chips.forEach(function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-f") === f ? "true" : "false");
+    });
+    blocks.forEach(function (b) {
+      var cats = (b.getAttribute("data-cat") || "").split(/\s+/);
+      b.classList.toggle("dim", f !== "all" && cats.indexOf(f) === -1);
+    });
+  }
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () { applyFilter(c.getAttribute("data-f")); });
+  });
+
+  function go(target, filter) {
+    if (filter && target === "#busan") applyFilter(filter);
+    var el = document.querySelector(target);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- room props + tooltip ---------- */
+  var tip = document.getElementById("tip");
+  function showTip(text, x, y) {
+    tip.textContent = text;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+    tip.classList.add("is-on");
+  }
+  function hideTip() { tip.classList.remove("is-on"); }
+
+  Array.prototype.slice.call(document.querySelectorAll(".prop")).forEach(function (p) {
+    p.addEventListener("mouseenter", function (e) { showTip(p.getAttribute("data-label"), e.clientX, e.clientY); });
+    p.addEventListener("mousemove", function (e) { showTip(p.getAttribute("data-label"), e.clientX, e.clientY); });
+    p.addEventListener("mouseleave", hideTip);
+    p.addEventListener("focus", function () {
+      var r = p.getBoundingClientRect();
+      showTip(p.getAttribute("data-label"), r.left + r.width / 2, r.top + 8);
+    });
+    p.addEventListener("blur", hideTip);
+    p.addEventListener("click", function () {
+      hideTip();
+      go(p.getAttribute("data-target"), p.getAttribute("data-filter"));
+    });
+    p.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        hideTip();
+        go(p.getAttribute("data-target"), p.getAttribute("data-filter"));
+      }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".legend button")).forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-target"), b.getAttribute("data-filter")); });
+  });
+
+  /* ---------- d-day ---------- */
+  var dd = document.getElementById("dday");
+  var tripStart = new Date(2026, 11, 25, 0, 0, 0);
+  var now = new Date();
+  var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((tripStart - d0) / 86400000);
+  dd.textContent = days > 0 ? "D-" + days : (days === 0 ? "오늘 출발" : "다녀온 여행");
+
+  /* ---------- nav state + to top ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#" + en.target.id); });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  }
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () {
+    toTop.classList.toggle("is-on", window.scrollY > 800);
+  }, { passive: true });
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------- hide tooltip on scroll ---------- */
+  window.addEventListener("scroll", hideTip, { passive: true });
+})();
+</script>
+</body>
+</html>
