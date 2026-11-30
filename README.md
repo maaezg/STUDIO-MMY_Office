@@ -1,11 +1,12 @@
-# STUDIO-MMY_Office
-MMY
+# M & J — shared studio
 
-A small shared page for two people — trip prep, wedding planning, and a joint scratchpad.
-Static HTML only, no build step, no external requests.
+A small shared page for two people: trip prep, wedding planning, and a joint scratchpad.
+Static HTML; the only outside request is to the couple's own Supabase project.
 
-- `index.html` — the page (inline SVG, system fonts)
-- `robots.txt` — search engines asked to stay out
-- `404.html` — quiet fallback
+- `index.html` — the page (single file, inline SVG)
+- `robots.txt` — search engines are asked to stay out
+- `noindex` meta tags on the page as well
 
-Notes typed in the page live in the visitor's own browser (localStorage) and are never sent anywhere.
+Notes, December events and checklist items are saved to one Supabase row (`office_sync`, id `mmy-shared`)
+and pushed to both screens over Realtime, with a 15-second polling backup. A localStorage copy keeps the
+page readable offline. Nothing personal (names, phone numbers, emails, booking references) belongs here.
