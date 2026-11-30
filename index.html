@@ -1757,7 +1757,7 @@
           <span class="rico">🏨</span>
           <span>
             <span class="rtitle">숙소 최종 선택</span>
-            <span class="rmeta"><span class="badge b-dday">D-18</span><span class="badge b-wait">선택 대기</span><span class="txt">L7 69만 원대 vs 신라스테이 74만 원대</span></span>
+            <span class="rmeta"><span class="badge b-dday" id="stay-dday">D-18</span><span class="badge b-wait">선택 대기</span><span class="txt">L7 69만 원대 vs 신라스테이 74만 원대</span></span>
           </span>
           <span class="chev" aria-hidden="true"></span>
         </div>
@@ -2337,6 +2337,13 @@
   var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   var days = Math.round((tripStart - d0) / 86400000);
   dd.textContent = days > 0 ? "D-" + days : (days === 0 ? "오늘 출발" : "다녀온 여행");
+
+  var stayBadge = document.getElementById("stay-dday");
+  if (stayBadge) {
+    var pick = new Date(2026, 11, 18);
+    var left = Math.round((pick - d0) / 86400000);
+    stayBadge.textContent = left > 0 ? "D-" + left : (left === 0 ? "오늘 마감" : "마감 지남");
+  }
 
   /* ---------- scroll ---------- */
   var toTop = document.getElementById("toTop");
