@@ -1917,7 +1917,7 @@
 
         <div class="row" data-row="wedcheck" data-group="wedding" data-pending="1" role="button" tabindex="0" aria-expanded="false">
           <button class="tick" type="button" aria-label="완료 표시"></button>
-          <span class="rico">✅</span>
+          <span class="rico">📋</span>
           <span>
             <span class="rtitle">투어 전에 정리할 것</span>
             <span class="rmeta"><span class="badge b-wait" id="wed-pill">0 / 5</span><span class="txt">할 일 다섯 개</span></span>
@@ -1979,7 +1979,7 @@
 
         <div class="row" data-row="week" data-group="memo" data-pending="1" role="button" tabindex="0" aria-expanded="false">
           <button class="tick" type="button" aria-label="완료 표시"></button>
-          <span class="rico">☑️</span>
+          <span class="rico">🗓️</span>
           <span>
             <span class="rtitle">이번 주에 할 일</span>
             <span class="rmeta"><span class="badge b-wait" id="week-pill">0 / 4</span><span class="txt">가까운 마감부터</span></span>
@@ -2277,7 +2277,10 @@
     tip.style.top = y + "px";
     tip.classList.add("is-on");
   }
-  function hideTip() { tip.classList.remove("is-on"); }
+  function hideTip() {
+    tip.classList.remove("is-on");
+    setTimeout(function () { if (!tip.classList.contains("is-on")) tip.textContent = ""; }, 200);
+  }
 
   function go(target, rowId) {
     var gid = (target || "").replace("#", "");
