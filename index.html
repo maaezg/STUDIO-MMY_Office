@@ -516,6 +516,28 @@
   @keyframes syncpulse{50%{opacity:.3}}
   .sync-mini{font-size:10px;padding:2px 7px;background:transparent;border-color:#E9E1D4;color:var(--muted)}
 
+  /* ---------- 새로고침 (홈 화면 웹앱은 Safari 새로고침이 없다) ---------- */
+  .refresh{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;
+    font:inherit;font-size:11px;font-weight:600;letter-spacing:-.01em;line-height:1.2;
+    color:#6F6A60;background:transparent;border:1px solid #E9E1D4;border-radius:999px;
+    padding:4px 9px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,transform .12s ease;
+  }
+  .refresh:hover{background:#EFE7D9;border-color:#DED0BB;color:var(--ink)}
+  .refresh:active{transform:scale(.96)}
+  .refresh svg{width:13px;height:13px;flex:0 0 auto;display:block}
+  .refresh.is-busy svg{animation:spin .8s linear infinite}
+  .refresh.is-busy{color:var(--ink);border-color:#DED0BB;background:#EFE7D9}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:600px){
+    .refresh{padding:0;width:27px;height:27px}
+    .refresh .rlabel{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .refresh svg{animation:none!important}
+  }
+
   .who{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
   .who-lbl{font-size:10.5px;color:var(--muted);letter-spacing:.03em}
   .chip{
@@ -619,6 +641,17 @@
     .room{order:-1}
     .room svg{max-width:470px;margin:0 auto}
   }
+  /* 아주 좁은 화면 — 새로고침 버튼이 끼어도 12월·부산·W·메모가 두 줄로 접히지 않게 */
+  @media (max-width:380px){
+    .top-in{gap:8px}
+    .top nav a{padding:6px 5px;font-size:11.5px;white-space:nowrap}
+    .sync{font-size:10px;padding:4px 7px}
+    .refresh{width:25px;height:25px}
+  }
+  @media (max-width:340px){
+    .sync [data-sync-txt]{display:none}
+    .sync{padding:4px 8px}
+  }
   section,article{scroll-margin-top:66px}
 </style>
 </head>
@@ -640,6 +673,11 @@
         <a href="#wedding" data-group="wedding">W</a>
         <a href="#memo" data-group="memo">메모</a>
       </nav>
+      <button class="refresh" id="refresh" type="button" aria-label="새로고침" title="최신 화면으로 새로고침">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg><span class="rlabel">새로고침</span>
+      </button>
     </div>
   </div>
 </header>
@@ -1624,6 +1662,7 @@
   var selectedDay = null;
   var pushing = false;
   var pushTimer = null;
+  var pushChain = null;
   var pollTimer = null;
   var rtLive = false;
   var booted = false;
@@ -1711,11 +1750,11 @@
   }
 
   function flush() {
-    if (pushing) { schedulePush(); return; }
+    if (pushing) { schedulePush(); return pushChain || Promise.resolve(); }
     pushing = true;
     setStatus("saving");
     var snapshot = doc;
-    pullRow().then(function (row) {
+    var chain = pullRow().then(function (row) {
       var merged = mergeDoc(row ? row.data : null, snapshot);
       var upstream = canon((row && row.data) || {});
       if (canon(merged) === upstream) {
@@ -1738,6 +1777,8 @@
       clearTimeout(pushTimer);
       pushTimer = setTimeout(flush, 4000);
     }).then(function () { pushing = false; });
+    pushChain = chain;
+    return chain;
   }
 
   /* deliberate overwrite: put the shared space back to its starting state */
@@ -2515,6 +2556,47 @@
   }
 
   /* ---------------- boot ---------------- */
+  /* 새로고침 — iOS 홈 화면 웹앱(standalone)에는 Safari 새로고침이 없어서, 쿼리 파라미터로 캐시를
+     우회해 서버에서 최신 HTML을 다시 받아온다. 누를 때 아직 저장 안 된 메모를 먼저 확정하고,
+     저장이 끝나거나 1.1초가 지나면 이동한다(실패해도 localStorage 캐시에 남아 다음 로드에 다시 올라간다). */
+  function initRefresh() {
+    var btn = document.getElementById("refresh");
+    if (!btn) return;
+    var gone = false;
+    var pendingMemo = null;
+    /* 누르면 메모창이 blur되면서 직전 480ms에 쓴 글이 되돌아가므로, 누르는 순간의 글자를 미리 붙잡아 둔다 */
+    btn.addEventListener("pointerdown", function () {
+      if (!memoTimer) return;
+      var padNow = document.getElementById("memo-pad");
+      pendingMemo = padNow ? padNow.value : null;
+    });
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("is-busy")) return;
+      btn.classList.add("is-busy");
+      btn.setAttribute("aria-busy", "true");
+      if (memoTimer) {
+        clearTimeout(memoTimer);
+        memoTimer = null;
+        var padEl = document.getElementById("memo-pad");
+        var memoText = pendingMemo != null ? pendingMemo : (padEl ? padEl.value : "");
+        pendingMemo = null;
+        if (padEl) { doc.memo = { text: memoText, by: me, at: Date.now() }; cacheDoc(); }
+      }
+      function go() {
+        if (gone) return;
+        gone = true;
+        setTimeout(function () {
+          btn.classList.remove("is-busy");
+          btn.removeAttribute("aria-busy");
+          gone = false;
+        }, 1400);
+        location.replace(location.pathname + "?v=" + Date.now() + (location.hash || ""));
+      }
+      var guard = setTimeout(go, 1100);
+      flush().then(function () { clearTimeout(guard); go(); }, function () { clearTimeout(guard); go(); });
+    });
+  }
+
   function boot() {
     var cachedDoc = readCache();
     doc = cachedDoc ? mergeDoc(cachedDoc, seedDoc()) : legacyMigrate(seedDoc());
@@ -2542,6 +2624,7 @@
 
     connectRealtime();
     pollTimer = setInterval(poll, POLL_MS);
+    initRefresh();
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden) poll();
     });
