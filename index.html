@@ -124,39 +124,39 @@
   .bub-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
   .bubble{
     position:absolute;pointer-events:auto;display:block;text-align:left;font:inherit;
-    background:#FFFCF4;border:1px solid #E7DBC4;border-radius:14px;
-    padding:7px 10px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;
-    box-shadow:0 10px 20px -10px rgba(96,76,46,.45), 0 2px 5px rgba(96,76,46,.07);
+    background:#FFFCF4;border:1px solid #E7DBC4;border-radius:13px;
+    padding:6px 9px 5px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 10px 20px -10px rgba(96,76,46,.4), 0 2px 5px rgba(96,76,46,.06);
     transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
   .bubble:hover{transform:translateY(-1px);border-color:#DDC9A8;
-    box-shadow:0 14px 24px -10px rgba(96,76,46,.5), 0 2px 6px rgba(96,76,46,.08)}
+    box-shadow:0 14px 24px -10px rgba(96,76,46,.48), 0 2px 6px rgba(96,76,46,.08)}
   .bubble:active{transform:translateY(0)}
   .bubble:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
-  .bubble-b{left:2.5%;top:10.5%;width:34%}
-  .bubble-s{left:63.5%;top:29.5%;width:34%}
-  .bub-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#8B8377;line-height:1.3;letter-spacing:.01em}
-  .bub-label b{font-weight:700;color:#4A443B}
-  .bub-label i{width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:#8FB6D4}
+  /* 말풍선은 아래 모서리를 기준으로 붙어 있어서, 글이 한 줄 늘어도 꼬리 위치가 흘들리지 않는다 */
+  .bubble-b{left:1.5%;bottom:74.5%;width:33%}
+  .bubble-s{left:65.5%;bottom:70.5%;width:33%}
+  .bub-label{display:flex;align-items:center;gap:4px;font-size:8.5px;color:#938A7B;line-height:1.3;letter-spacing:.01em}
+  .bub-label i{width:5px;height:5px;border-radius:50%;flex:0 0 auto;background:#8FB6D4}
   .bubble-s .bub-label i{background:#D08A6E}
   .bub-text{
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-    margin-top:2px;font-size:11px;line-height:1.42;font-weight:700;color:var(--ink);letter-spacing:-.02em;
+    margin-top:2px;font-size:10.5px;line-height:1.4;font-weight:650;color:var(--ink);letter-spacing:-.03em;
     word-break:keep-all;
   }
-  .bub-meta{display:block;margin-top:3px;font-size:8px;color:#ADA392;white-space:nowrap;
+  .bub-meta{display:block;margin-top:3px;font-size:7.5px;color:#B3A997;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
-  .bub-meta.is-mine{color:#8A7A5F}
+  .bub-meta.is-mine{color:#8C7C61}
   .bubble .bub-tail{
-    position:absolute;display:block;width:21px;height:18px;margin:0;max-width:none;
-    overflow:visible;fill:#FFFCF4;stroke:#E7DBC4;stroke-width:1;
+    position:absolute;display:block;margin:0;max-width:none;overflow:visible;
+    fill:#FFFDF7;stroke:#BFA478;stroke-width:1.25;
   }
-  .bubble-b .bub-tail{right:-12px;bottom:2px}
-  .bubble-s .bub-tail{left:-12px;bottom:2px;transform:scaleX(-1)}
+  .bubble-b .bub-tail{right:-6px;top:100%;width:22px;height:30px}
+  .bubble-s .bub-tail{left:-1px;top:100%;width:15px;height:48px}
   .bubble.is-flash{animation:bub-flash 1.1s ease}
   @keyframes bub-flash{
-    0%,100%{box-shadow:0 10px 20px -10px rgba(96,76,46,.45)}
-    40%{box-shadow:0 0 0 4px rgba(127,179,214,.28), 0 10px 20px -10px rgba(96,76,46,.45)}
+    0%,100%{box-shadow:0 10px 20px -10px rgba(96,76,46,.4)}
+    40%{box-shadow:0 0 0 4px rgba(127,179,214,.3), 0 10px 20px -10px rgba(96,76,46,.4)}
   }
 
   /* ---------- 말풍선 편집 시트 ---------- */
@@ -967,19 +967,19 @@
 </g></svg>
           <div class="bub-layer">
             <button class="bubble bubble-b" type="button" data-bub="bubbu" aria-label="뿌꾸 오늘의 할일 · 눌러서 고치기">
-              <span class="bub-label"><i aria-hidden="true"></i>뿌꾸 <b>오늘의 할일</b></span>
+              <span class="bub-label"><i aria-hidden="true"></i>뿌꾸 오늘의 할일</span>
               <span class="bub-text">부산 숙소 최종 1곳 고르기</span>
-              <span class="bub-meta">기본 추천 · 눌러서 고치기</span>
-              <svg class="bub-tail" viewBox="0 0 24 20" aria-hidden="true" focusable="false">
-                <circle cx="4.6" cy="4.6" r="3.3"/><circle cx="13.4" cy="11.4" r="2.5"/><circle cx="21.4" cy="17.4" r="1.8"/>
+              <span class="bub-meta">눌러서 고치기</span>
+              <svg class="bub-tail" viewBox="0 0 22 30" aria-hidden="true" focusable="false">
+                <circle cx="5" cy="5" r="3.3"/><circle cx="11" cy="15" r="2.6"/><circle cx="16.5" cy="25" r="2"/>
               </svg>
             </button>
             <button class="bubble bubble-s" type="button" data-bub="sami" aria-label="새미 오늘의 할일 · 눌러서 고치기">
-              <span class="bub-label"><i aria-hidden="true"></i>새미 <b>오늘의 할일</b></span>
+              <span class="bub-label"><i aria-hidden="true"></i>새미 오늘의 할일</span>
               <span class="bub-text">12/25~27 부산 일정 확인하기</span>
-              <span class="bub-meta">기본 추천 · 눌러서 고치기</span>
-              <svg class="bub-tail" viewBox="0 0 24 20" aria-hidden="true" focusable="false">
-                <circle cx="4.6" cy="4.6" r="3.3"/><circle cx="13.4" cy="11.4" r="2.5"/><circle cx="21.4" cy="17.4" r="1.8"/>
+              <span class="bub-meta">눌러서 고치기</span>
+              <svg class="bub-tail" viewBox="0 0 15 48" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="5" r="3.3"/><circle cx="8" cy="24" r="2.6"/><circle cx="4" cy="43" r="2"/>
               </svg>
             </button>
           </div>
@@ -1387,7 +1387,7 @@
     </div>
     <h3 class="bs-title" id="bs-title">뿌꾸 오늘의 할일</h3>
     <textarea class="bs-input" id="bs-input" rows="2" maxlength="40" aria-labelledby="bs-title" placeholder="오늘 할 일 한 줄"></textarea>
-    <p class="bs-hint" id="bs-hint">비워 두고 저장하면 기본 추천으로 돌아갑니다.</p>
+    <p class="bs-hint" id="bs-hint">지우고 저장하면 기본 추천으로 돌아갑니다.</p>
     <div class="bs-foot">
       <button class="bs-ghost" type="button" id="bs-default">기본 추천</button>
       <button class="bs-save" type="button" id="bs-save">저장</button>
@@ -1719,13 +1719,14 @@
       var merged = mergeDoc(row ? row.data : null, snapshot);
       var upstream = canon((row && row.data) || {});
       if (canon(merged) === upstream) {
-        doc = merged; cacheDoc(); lastSeen = (row && row.updated_at) || "";
+        /* 병합하는 동안 다른 창에서 고쳤을 수 있으니 지금의 doc과 다시 합친다 (던지지 않기) */
+        doc = mergeDoc(doc, merged); cacheDoc(); lastSeen = (row && row.updated_at) || "";
         render();
         setStatus(rtLive ? "live" : "saved");
         return null;
       }
       return pushDoc(merged).then(function (stamp) {
-        doc = merged;
+        doc = mergeDoc(doc, merged);
         lastSeen = stamp;
         cacheDoc();
         render();
@@ -2102,7 +2103,7 @@
       var m = btn.querySelector(".bub-meta");
       if (m) {
         m.textContent = e.isDefault
-          ? "기본 추천 · 눌러서 고치기"
+          ? "눌러서 고치기"
           : (e.by || "누군가") + "가 " + ago(e.at) + " 고침";
         m.classList.toggle("is-mine", !e.isDefault);
       }
@@ -2122,16 +2123,15 @@
     bsLastFocus = document.activeElement;
     var e = dailyEntry(who);
     var kicker = document.getElementById("bs-kicker");
-    if (kicker) kicker.textContent = todayLabel() + " · 오늘의 할일";
+    if (kicker) {
+      kicker.textContent = todayLabel() + " · " +
+        (e.isDefault ? "기본 추천" : (e.by || "누군가") + "가 " + ago(e.at) + " 고침");
+    }
     var title = document.getElementById("bs-title");
     if (title) title.textContent = DAILY_WHO[who] + " 오늘의 할일";
     input.value = e.text;
     var hint = document.getElementById("bs-hint");
-    if (hint) {
-      hint.textContent = e.isDefault
-        ? "아직 고친 사람이 없어 기본 추천이 들어 있어요. 비워 두고 저장하면 기본으로 돌아갑니다."
-        : (e.by || "누군가") + "가 " + ago(e.at) + " 고쳤습니다. 비워 두고 저장하면 기본 추천으로 돌아갑니다.";
-    }
+    if (hint) hint.textContent = "지우고 저장하면 기본 추천으로 돌아갑니다.";
     sheet.hidden = false;
     document.body.style.overflow = "hidden";
     setTimeout(function () { try { input.focus(); input.select(); } catch (err) {} }, 60);
