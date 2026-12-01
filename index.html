@@ -117,6 +117,92 @@
   .legend button:hover{background:#F3EBDD;border-color:#DED0BB;color:var(--ink)}
   .legend i{font-style:normal;color:var(--muted);margin-right:4px;font-size:10.5px}
 
+  /* ---------- 오늘의 할일 말풍선 (뿌꾸·새미) ----------
+     방 일러스트 위에 얹는 카드형 말풍선. 위치는 스테이지(=svg 상자) 기준 %라서
+     모바일 390px과 데스크톱에서 같은 자리를 지킵니다. 얼굴·이름표는 비켜 둡니다. */
+  .room-stage{position:relative}
+  .bub-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
+  .bubble{
+    position:absolute;pointer-events:auto;display:block;text-align:left;font:inherit;
+    background:#FFFCF4;border:1px solid #E7DBC4;border-radius:14px;
+    padding:7px 10px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 10px 20px -10px rgba(96,76,46,.45), 0 2px 5px rgba(96,76,46,.07);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .bubble:hover{transform:translateY(-1px);border-color:#DDC9A8;
+    box-shadow:0 14px 24px -10px rgba(96,76,46,.5), 0 2px 6px rgba(96,76,46,.08)}
+  .bubble:active{transform:translateY(0)}
+  .bubble:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+  .bubble-b{left:2.5%;top:10.5%;width:34%}
+  .bubble-s{left:63.5%;top:29.5%;width:34%}
+  .bub-label{display:flex;align-items:center;gap:5px;font-size:9px;color:#8B8377;line-height:1.3;letter-spacing:.01em}
+  .bub-label b{font-weight:700;color:#4A443B}
+  .bub-label i{width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:#8FB6D4}
+  .bubble-s .bub-label i{background:#D08A6E}
+  .bub-text{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    margin-top:2px;font-size:11px;line-height:1.42;font-weight:700;color:var(--ink);letter-spacing:-.02em;
+    word-break:keep-all;
+  }
+  .bub-meta{display:block;margin-top:3px;font-size:8px;color:#ADA392;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
+  .bub-meta.is-mine{color:#8A7A5F}
+  .bubble .bub-tail{
+    position:absolute;display:block;width:21px;height:18px;margin:0;max-width:none;
+    overflow:visible;fill:#FFFCF4;stroke:#E7DBC4;stroke-width:1;
+  }
+  .bubble-b .bub-tail{right:-12px;bottom:2px}
+  .bubble-s .bub-tail{left:-12px;bottom:2px;transform:scaleX(-1)}
+  .bubble.is-flash{animation:bub-flash 1.1s ease}
+  @keyframes bub-flash{
+    0%,100%{box-shadow:0 10px 20px -10px rgba(96,76,46,.45)}
+    40%{box-shadow:0 0 0 4px rgba(127,179,214,.28), 0 10px 20px -10px rgba(96,76,46,.45)}
+  }
+
+  /* ---------- 말풍선 편집 시트 ---------- */
+  .bsheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+  .bsheet[hidden]{display:none}
+  .bsheet-bg{position:absolute;inset:0;background:rgba(31,29,26,.3);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .bsheet-card{
+    position:relative;width:100%;max-width:430px;background:#FFFCF4;
+    border:1px solid #E7DBC4;border-bottom:0;border-radius:18px 18px 0 0;
+    padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -14px 34px rgba(60,45,25,.2);
+    animation:bsheet-in .24s cubic-bezier(.2,.72,.3,1);
+  }
+  @keyframes bsheet-in{from{transform:translateY(16px);opacity:.5}to{transform:translateY(0);opacity:1}}
+  .bs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .bs-kicker{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .bs-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#FFF;
+    color:var(--ink-2);font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .bs-title{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:-.03em;margin:0 0 9px}
+  .bs-input{
+    width:100%;font:inherit;font-size:14px;line-height:1.6;color:var(--ink);
+    padding:10px 12px;border-radius:11px;border:1px solid #E8DECB;background:#FFF;
+    resize:none;-webkit-appearance:none;appearance:none;
+  }
+  .bs-input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(127,179,214,.16)}
+  .bs-hint{font-size:10.5px;color:var(--muted);margin:7px 0 0;line-height:1.55}
+  .bs-foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .bs-ghost{
+    font:inherit;font-size:11.5px;color:var(--ink-2);background:transparent;border:1px solid var(--line);
+    border-radius:999px;padding:8px 13px;cursor:pointer
+  }
+  .bs-ghost:hover{background:#F3EBDD}
+  .bs-save{
+    font:inherit;font-size:12.5px;font-weight:650;color:#FCFAF5;background:var(--navy);border:0;
+    border-radius:999px;padding:9px 20px;cursor:pointer;margin-left:auto
+  }
+  .bs-save:hover{background:#2C3D5C}
+  .bs-who{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:11px 0 0;padding-top:11px;
+    border-top:1px dashed #E9E1D4}
+  .bs-who-lbl{font-size:10px;color:var(--muted);margin-right:2px}
+  @media (min-width:560px){
+    .bsheet{align-items:center}
+    .bsheet-card{border-radius:18px;border-bottom:1px solid #E7DBC4;padding:16px 20px 15px}
+  }
+
   /* ---------- the two critters at work : 뿌꾸 drafts, 새미 plays ----------
      Every moving part is its own SVG group carrying no transform attribute, so these
      transforms never fight the drawing's own placement. transform-box:fill-box keeps
@@ -572,10 +658,11 @@
           <li>숙소 선택 <b>12/18</b></li>
           <li>웨딩홀 투어 <b>2027년 1–2월</b></li>
         </ul>
-        <p class="hint">방 안의 소품을 누르면 그 항목이 펼쳐집니다.</p>
+        <p class="hint">방 안의 소품을 누르면 그 항목이 펼쳐집니다. 말풍선을 누르면 오늘 할일을 고칠 수 있어요.</p>
       </div>
       <div class="room">
-        <svg id="room-svg" viewBox="-380 -330 880 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="콘크리트와 블랙 스틸이 어우러진 로프트풍 아이소메트릭 비서실. 거친 콘크리트 기둥과 보, 검은 격자 유리창, 짙은 석재 바닥 위에 연한 민트 카펫과 버건디 벨벳 소파가 놓여 있고 크리스탈 샹들리에가 따뜻하게 빛납니다. 바우하우스 책상 두 개에 이브이 모습의 뿌꾸가 마카·연필·삼각자를 늘어놓고 제도판에 도면을 그리고, 파이리 모습의 새미가 큼직한 바이올린을 연주합니다. 창가에는 리모와 실버 캐리어가 서 있고, 벽에는 복잡한 설계도면과 건축 사진, 베토벤 초상화, 르 꼬르뷔지에 빌라 사부아 포스터가 걸려 있습니다."><defs>
+        <div class="room-stage">
+          <svg id="room-svg" viewBox="-380 -330 880 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="콘크리트와 블랙 스틸이 어우러진 로프트풍 아이소메트릭 비서실. 거친 콘크리트 기둥과 보, 검은 격자 유리창, 짙은 석재 바닥 위에 연한 민트 카펫과 버건디 벨벳 소파가 놓여 있고 크리스탈 샹들리에가 따뜻하게 빛납니다. 바우하우스 책상 두 개에 이브이 모습의 뿌꾸가 마카·연필·삼각자를 늘어놓고 제도판에 도면을 그리고, 파이리 모습의 새미가 큼직한 바이올린을 연주합니다. 창가에는 리모와 실버 캐리어가 서 있고, 벽에는 복잡한 설계도면과 건축 사진, 베토벤 초상화, 르 꼬르뷔지에 빌라 사부아 포스터가 걸려 있습니다."><defs>
 <linearGradient id="wallR" x1="0" y1="0" x2="0.4" y2="1">
   <stop offset="0" stop-color="#F9EDD3"/><stop offset="0.55" stop-color="#F3E5C8"/><stop offset="1" stop-color="#E4D3B2"/>
 </linearGradient>
@@ -878,6 +965,25 @@
 <ellipse cx="159.3" cy="363.0" rx="32" ry="10" fill="#7A6650" opacity="0.26"/>
 <g class="rimowa"><polygon points="137.3,347.7 143.3,351.2 136.4,355.2 130.3,351.7" fill="#3E3E42" stroke="none" stroke-width="0" /><polygon points="130.3,358.7 136.4,362.2 136.4,355.2 130.3,351.7" fill="#333336" stroke="none" stroke-width="0" /><polygon points="143.3,358.2 136.4,362.2 136.4,355.2 143.3,351.2" fill="#26262A" stroke="none" stroke-width="0" /><ellipse cx="136.8" cy="356.1" rx="3.0" ry="2.2" fill="#55555A"/><polygon points="164.1,363.2 170.2,366.7 163.2,370.7 157.2,367.2" fill="#3E3E42" stroke="none" stroke-width="0" /><polygon points="157.2,374.2 163.2,377.7 163.2,370.7 157.2,367.2" fill="#333336" stroke="none" stroke-width="0" /><polygon points="170.2,373.7 163.2,377.7 163.2,370.7 170.2,366.7" fill="#26262A" stroke="none" stroke-width="0" /><ellipse cx="163.7" cy="371.6" rx="3.0" ry="2.2" fill="#55555A"/><polygon points="156.3,336.7 162.4,340.2 155.5,344.2 149.4,340.7" fill="#3E3E42" stroke="none" stroke-width="0" /><polygon points="149.4,347.7 155.5,351.2 155.5,344.2 149.4,340.7" fill="#333336" stroke="none" stroke-width="0" /><polygon points="162.4,347.2 155.5,351.2 155.5,344.2 162.4,340.2" fill="#26262A" stroke="none" stroke-width="0" /><ellipse cx="155.9" cy="345.1" rx="3.0" ry="2.2" fill="#55555A"/><polygon points="183.2,352.2 189.2,355.7 182.3,359.7 176.2,356.2" fill="#3E3E42" stroke="none" stroke-width="0" /><polygon points="176.2,363.2 182.3,366.7 182.3,359.7 176.2,356.2" fill="#333336" stroke="none" stroke-width="0" /><polygon points="189.2,362.7 182.3,366.7 182.3,359.7 189.2,355.7" fill="#26262A" stroke="none" stroke-width="0" /><ellipse cx="182.7" cy="360.6" rx="3.0" ry="2.2" fill="#55555A"/><polygon points="154.2,282.0 194.0,305.0 169.7,319.0 129.9,296.0" fill="#D6DDE4" stroke="none" stroke-width="0" /><polygon points="129.9,348.0 169.7,371.0 169.7,319.0 129.9,296.0" fill="url(#aluFace)" stroke="none" stroke-width="0" /><polygon points="194.0,357.0 169.7,371.0 169.7,319.0 194.0,305.0" fill="url(#aluSide)" stroke="none" stroke-width="0" /><polygon points="194.0,357.0 194.0,305.0 185.7,309.8 185.7,361.8" fill="#96A2AD" stroke="none" stroke-width="0" opacity="0.45"/><polygon points="133.9,350.3 133.9,298.3 146.6,305.7 146.6,357.7" fill="#F6F9FB" stroke="none" stroke-width="0" opacity="0.55"/><line x1="188.7" y1="356.1" x2="188.7" y2="311.6" stroke="#6F7D8A" stroke-width="1.7" opacity="0.55" stroke-linecap="round"/><line x1="187.2" y1="356.9" x2="187.2" y2="312.4" stroke="#FFFFFF" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/><line x1="185.3" y1="358.0" x2="185.3" y2="313.5" stroke="#6F7D8A" stroke-width="1.7" opacity="0.55" stroke-linecap="round"/><line x1="183.8" y1="358.9" x2="183.8" y2="314.4" stroke="#FFFFFF" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/><line x1="181.9" y1="360.0" x2="181.9" y2="315.5" stroke="#6F7D8A" stroke-width="1.7" opacity="0.55" stroke-linecap="round"/><line x1="180.4" y1="360.8" x2="180.4" y2="316.3" stroke="#FFFFFF" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/><line x1="178.5" y1="362.0" x2="178.5" y2="317.5" stroke="#6F7D8A" stroke-width="1.7" opacity="0.55" stroke-linecap="round"/><line x1="177.0" y1="362.8" x2="177.0" y2="318.3" stroke="#FFFFFF" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/><line x1="175.1" y1="363.9" x2="175.1" y2="319.4" stroke="#6F7D8A" stroke-width="1.7" opacity="0.55" stroke-linecap="round"/><line x1="173.6" y1="364.8" x2="173.6" y2="320.3" stroke="#FFFFFF" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/><line x1="136.2" y1="347.6" x2="136.2" y2="303.1" stroke="#6F7D8A" stroke-width="1.7" opacity="0.45" stroke-linecap="round"/><line x1="137.7" y1="348.5" x2="137.7" y2="304.0" stroke="#FFFFFF" stroke-width="1.1" opacity="0.42" stroke-linecap="round"/><line x1="140.7" y1="350.2" x2="140.7" y2="305.7" stroke="#6F7D8A" stroke-width="1.7" opacity="0.45" stroke-linecap="round"/><line x1="142.2" y1="351.1" x2="142.2" y2="306.6" stroke="#FFFFFF" stroke-width="1.1" opacity="0.42" stroke-linecap="round"/><line x1="145.3" y1="352.9" x2="145.3" y2="308.4" stroke="#6F7D8A" stroke-width="1.7" opacity="0.45" stroke-linecap="round"/><line x1="146.7" y1="353.7" x2="146.7" y2="309.2" stroke="#FFFFFF" stroke-width="1.1" opacity="0.42" stroke-linecap="round"/><line x1="149.8" y1="355.5" x2="149.8" y2="311.0" stroke="#6F7D8A" stroke-width="1.7" opacity="0.45" stroke-linecap="round"/><line x1="151.3" y1="356.3" x2="151.3" y2="311.8" stroke="#FFFFFF" stroke-width="1.1" opacity="0.42" stroke-linecap="round"/><line x1="154.4" y1="358.1" x2="154.4" y2="313.6" stroke="#6F7D8A" stroke-width="1.7" opacity="0.45" stroke-linecap="round"/><line x1="155.8" y1="359.0" x2="155.8" y2="314.5" stroke="#FFFFFF" stroke-width="1.1" opacity="0.42" stroke-linecap="round"/><line x1="158.9" y1="360.7" x2="158.9" y2="316.2" stroke="#6F7D8A" stroke-width="1.7" opacity="0.45" stroke-linecap="round"/><line x1="160.4" y1="361.6" x2="160.4" y2="317.1" stroke="#FFFFFF" stroke-width="1.1" opacity="0.42" stroke-linecap="round"/><line x1="194.0" y1="333.1" x2="169.7" y2="347.1" stroke="#6D7A86" stroke-width="1.8" opacity="0.85" stroke-linecap="round"/><line x1="129.9" y1="324.1" x2="169.7" y2="347.1" stroke="#6D7A86" stroke-width="1.8" opacity="0.8" stroke-linecap="round"/><line x1="129.9" y1="325.3" x2="169.7" y2="348.3" stroke="#FFFFFF" stroke-width="0.9" opacity="0.5" stroke-linecap="round"/><line x1="169.7" y1="370.0" x2="169.7" y2="363.0" stroke="#7E8A96" stroke-width="3.0" opacity="0.85" stroke-linecap="round"/><line x1="169.7" y1="327.0" x2="169.7" y2="320.0" stroke="#7E8A96" stroke-width="3.0" opacity="0.85" stroke-linecap="round"/><line x1="194.0" y1="356.0" x2="194.0" y2="349.0" stroke="#7E8A96" stroke-width="3.0" opacity="0.85" stroke-linecap="round"/><line x1="194.0" y1="313.0" x2="194.0" y2="306.0" stroke="#7E8A96" stroke-width="3.0" opacity="0.85" stroke-linecap="round"/><line x1="129.9" y1="347.0" x2="129.9" y2="340.0" stroke="#7E8A96" stroke-width="3.0" opacity="0.85" stroke-linecap="round"/><line x1="129.9" y1="304.0" x2="129.9" y2="297.0" stroke="#7E8A96" stroke-width="3.0" opacity="0.85" stroke-linecap="round"/><polygon points="169.7,315.8 172.5,317.4 169.7,319.0 167.0,317.4" fill="#8A96A1" stroke="none" stroke-width="0" opacity="0.9"/><polygon points="191.2,303.4 194.0,305.0 191.2,306.6 188.4,305.0" fill="#8A96A1" stroke="none" stroke-width="0" opacity="0.9"/><polygon points="132.7,294.4 135.4,296.0 132.7,297.6 129.9,296.0" fill="#8A96A1" stroke="none" stroke-width="0" opacity="0.9"/><polygon points="158.5,291.1 162.1,293.2 158.5,295.3 154.8,293.2" fill="#A9B4BE" stroke="none" stroke-width="0" /><polygon points="154.8,295.6 158.5,297.7 158.5,295.3 154.8,293.2" fill="#98A3AD" stroke="none" stroke-width="0" /><polygon points="162.1,295.6 158.5,297.7 158.5,295.3 162.1,293.2" fill="#85909A" stroke="none" stroke-width="0" /><polygon points="171.5,298.6 175.1,300.7 171.5,302.8 167.8,300.7" fill="#A9B4BE" stroke="none" stroke-width="0" /><polygon points="167.8,303.1 171.5,305.2 171.5,302.8 167.8,300.7" fill="#98A3AD" stroke="none" stroke-width="0" /><polygon points="175.1,303.1 171.5,305.2 171.5,302.8 175.1,300.7" fill="#85909A" stroke="none" stroke-width="0" /><polygon points="158.1,285.9 178.9,297.9 172.3,301.7 151.6,289.7" fill="#3A3E42" stroke="none" stroke-width="0" /><polygon points="151.6,293.1 172.3,305.1 172.3,301.7 151.6,289.7" fill="#2E3235" stroke="none" stroke-width="0" /><polygon points="178.9,301.3 172.3,305.1 172.3,301.7 178.9,297.9" fill="#22262A" stroke="none" stroke-width="0" /><line x1="158.7" y1="286.6" x2="177.7" y2="297.6" stroke="#60666B" stroke-width="1.0" opacity="0.85" stroke-linecap="round"/><polygon points="137.9,316.8 148.3,322.8 146.2,324.0 135.8,318.0" fill="#35393D" stroke="none" stroke-width="0" /><polygon points="135.8,321.4 146.2,327.4 146.2,324.0 135.8,318.0" fill="#282C2F" stroke="none" stroke-width="0" /><polygon points="148.3,326.2 146.2,327.4 146.2,324.0 148.3,322.8" fill="#1F2326" stroke="none" stroke-width="0" /><polygon points="151.6,320.5 158.9,324.7 157.2,325.7 149.8,321.5" fill="#6E7A86" stroke="none" stroke-width="0" /><polygon points="149.8,328.5 157.2,332.7 157.2,325.7 149.8,321.5" fill="#5F6B77" stroke="none" stroke-width="0" /><polygon points="158.9,331.7 157.2,332.7 157.2,325.7 158.9,324.7" fill="#515C67" stroke="none" stroke-width="0" /><polygon points="152.3,325.5 156.2,327.8 156.2,325.8 152.3,323.5" fill="#C9D2DA" stroke="none" stroke-width="0" /><line x1="146.2" y1="329.5" x2="147.4" y2="336.0" stroke="#7A6647" stroke-width="0.8"/><rect x="144.2" y="335.0" width="8" height="10.5" rx="1.6" fill="#F6EEDC" stroke="#C9B491" stroke-width="0.9"/></g>
 </g></svg>
+          <div class="bub-layer">
+            <button class="bubble bubble-b" type="button" data-bub="bubbu" aria-label="뿌꾸 오늘의 할일 · 눌러서 고치기">
+              <span class="bub-label"><i aria-hidden="true"></i>뿌꾸 <b>오늘의 할일</b></span>
+              <span class="bub-text">부산 숙소 최종 1곳 고르기</span>
+              <span class="bub-meta">기본 추천 · 눌러서 고치기</span>
+              <svg class="bub-tail" viewBox="0 0 24 20" aria-hidden="true" focusable="false">
+                <circle cx="4.6" cy="4.6" r="3.3"/><circle cx="13.4" cy="11.4" r="2.5"/><circle cx="21.4" cy="17.4" r="1.8"/>
+              </svg>
+            </button>
+            <button class="bubble bubble-s" type="button" data-bub="sami" aria-label="새미 오늘의 할일 · 눌러서 고치기">
+              <span class="bub-label"><i aria-hidden="true"></i>새미 <b>오늘의 할일</b></span>
+              <span class="bub-text">12/25~27 부산 일정 확인하기</span>
+              <span class="bub-meta">기본 추천 · 눌러서 고치기</span>
+              <svg class="bub-tail" viewBox="0 0 24 20" aria-hidden="true" focusable="false">
+                <circle cx="4.6" cy="4.6" r="3.3"/><circle cx="13.4" cy="11.4" r="2.5"/><circle cx="21.4" cy="17.4" r="1.8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
         <ul class="legend" aria-label="방 안의 소품">
           <li><button type="button" data-target="#dec" data-row="cal"><i>01</i>TO DO LIST(DEC)</button></li>
           <li><button type="button" data-target="#busan"><i>02</i>TRIP TO BUSAN</button></li>
@@ -1271,6 +1377,29 @@
 <button class="toTop" id="toTop" type="button" aria-label="맨 위로">↑</button>
 <div class="svg-tip" id="tip" role="status" aria-live="polite"></div>
 
+<!-- 오늘의 할일 말풍선 편집 시트 -->
+<div class="bsheet" id="bsheet" hidden>
+  <div class="bsheet-bg" data-bs-close></div>
+  <div class="bsheet-card" role="dialog" aria-modal="true" aria-labelledby="bs-title">
+    <div class="bs-top">
+      <span class="bs-kicker" id="bs-kicker">오늘의 할일</span>
+      <button class="bs-x" type="button" data-bs-close aria-label="닫기">✕</button>
+    </div>
+    <h3 class="bs-title" id="bs-title">뿌꾸 오늘의 할일</h3>
+    <textarea class="bs-input" id="bs-input" rows="2" maxlength="40" aria-labelledby="bs-title" placeholder="오늘 할 일 한 줄"></textarea>
+    <p class="bs-hint" id="bs-hint">비워 두고 저장하면 기본 추천으로 돌아갑니다.</p>
+    <div class="bs-foot">
+      <button class="bs-ghost" type="button" id="bs-default">기본 추천</button>
+      <button class="bs-save" type="button" id="bs-save">저장</button>
+    </div>
+    <div class="bs-who">
+      <span class="bs-who-lbl">고치는 사람</span>
+      <button type="button" class="chip" data-by="뿌꾸" aria-pressed="false">🥒 뿌꾸</button>
+      <button type="button" class="chip" data-by="새미" aria-pressed="false">🌱 새미</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -1361,6 +1490,33 @@
   var LIST_ROWS = { week: 1, pack: 1, wedcheck: 1 };
   var WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
 
+  /* 오늘의 할일 — 손대지 않은 날은 이 기본 추천이 말풍선에 들어간다.
+     날짜 구간마다 그 시기에 맞는 한 줄로 바뀐다. */
+  var DAILY_PLAN = [
+    { to: "2026-12-17", bubbu: "부산 숙소 최종 1곳 고르기", sami: "12/25~27 부산 일정 확인하기" },
+    { to: "2026-12-21", bubbu: "숙소 결제하고 나머지 취소하기", sami: "결혼식 복장·준비물 체크하기" },
+    { to: "2026-12-24", bubbu: "KTX 표와 숙소 확인서 캐치", sami: "부산 갈 곳 세 군데 정리하기" },
+    { to: "2026-12-31", bubbu: "부산에서 사 올 것 적어 두기", sami: "12월 남은 일정 확인하기" }
+  ];
+  var DAILY_WHO = { bubbu: "뿌꾸", sami: "새미" };
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function todayLabel() {
+    var d = new Date();
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEKDAY[d.getDay()] + ")";
+  }
+  function defaultDaily(who) {
+    var k = todayKey();
+    for (var i = 0; i < DAILY_PLAN.length; i++) {
+      if (k <= DAILY_PLAN[i].to) return DAILY_PLAN[i][who];
+    }
+    return who === "bubbu" ? "이번 주 할 일 하나 정하기" : "다음에 갈 곳 한 군데 골라 두기";
+  }
+
   function seedDoc() {
     var todos = {};
     LIST_KEYS.forEach(function (k) {
@@ -1372,7 +1528,7 @@
       var c = CAL[day];
       return { id: "ev-" + day, day: parseInt(day, 10), t: c.t, k: c.k, by: "", at: 0, n: 0 };
     });
-    return { v: 2, memo: { text: "", by: "", at: 0 }, events: events, todos: todos, done: {}, at: 0 };
+    return { v: 2, memo: { text: "", by: "", at: 0 }, events: events, todos: todos, done: {}, dailyTodos: {}, at: 0 };
   }
 
   function legacyMigrate(doc) {
@@ -1435,6 +1591,28 @@
       });
     });
     out.done = dn;
+
+    /* 말풍선 오늘의 할일: 날짜 × 사람 단위로 at 이 늦은 쪽을 남긴다 (지운 것도 빈 글 tombstone으로 남김) */
+    var dt = {};
+    [base.dailyTodos || {}, mine.dailyTodos || {}].forEach(function (src) {
+      Object.keys(src).forEach(function (day) {
+        var s = src[day] || {};
+        if (!dt[day]) dt[day] = {};
+        Object.keys(s).forEach(function (who) {
+          if (who !== "bubbu" && who !== "sami") return;
+          var cur = dt[day][who];
+          dt[day][who] = cur ? pick(cur, s[who]) : s[who];
+        });
+      });
+    });
+    /* 오래된 날짜는 들고 다니지 않는다 (45일) */
+    var keep = new Date(Date.now() - 45 * 86400000);
+    var edge = keep.getFullYear() + "-" + pad2(keep.getMonth() + 1) + "-" + pad2(keep.getDate());
+    Object.keys(dt).forEach(function (day) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < edge) delete dt[day];
+    });
+    out.dailyTodos = dt;
+
     out.at = Math.max(base.at || 0, mine.at || 0);
     return out;
   }
@@ -1906,6 +2084,89 @@
     return (m.by || "누군가") + "가 " + ago(t) + " 고침";
   }
 
+  /* ---------------- 말풍선 : 오늘의 할일 ---------------- */
+  function dailyEntry(who) {
+    var day = todayKey();
+    var rec = (doc.dailyTodos && doc.dailyTodos[day] && doc.dailyTodos[day][who]) || null;
+    if (rec && rec.text) return { text: rec.text, by: rec.by || "", at: Number(rec.at) || 0, isDefault: false };
+    return { text: defaultDaily(who), by: "", at: 0, isDefault: true };
+  }
+
+  function renderDaily() {
+    ["bubbu", "sami"].forEach(function (who) {
+      var btn = document.querySelector('.bubble[data-bub="' + who + '"]');
+      if (!btn) return;
+      var e = dailyEntry(who);
+      var t = btn.querySelector(".bub-text");
+      if (t && t.textContent !== e.text) t.textContent = e.text;
+      var m = btn.querySelector(".bub-meta");
+      if (m) {
+        m.textContent = e.isDefault
+          ? "기본 추천 · 눌러서 고치기"
+          : (e.by || "누군가") + "가 " + ago(e.at) + " 고침";
+        m.classList.toggle("is-mine", !e.isDefault);
+      }
+      btn.setAttribute("aria-label",
+        DAILY_WHO[who] + " 오늘의 할일 — " + e.text + (e.isDefault ? " (기본 추천)" : "") + " · 눌러서 고치기");
+    });
+  }
+
+  var bsWho = null;
+  var bsLastFocus = null;
+
+  function openSheet(who) {
+    var sheet = document.getElementById("bsheet");
+    var input = document.getElementById("bs-input");
+    if (!sheet || !input) return;
+    bsWho = who;
+    bsLastFocus = document.activeElement;
+    var e = dailyEntry(who);
+    var kicker = document.getElementById("bs-kicker");
+    if (kicker) kicker.textContent = todayLabel() + " · 오늘의 할일";
+    var title = document.getElementById("bs-title");
+    if (title) title.textContent = DAILY_WHO[who] + " 오늘의 할일";
+    input.value = e.text;
+    var hint = document.getElementById("bs-hint");
+    if (hint) {
+      hint.textContent = e.isDefault
+        ? "아직 고친 사람이 없어 기본 추천이 들어 있어요. 비워 두고 저장하면 기본으로 돌아갑니다."
+        : (e.by || "누군가") + "가 " + ago(e.at) + " 고쳤습니다. 비워 두고 저장하면 기본 추천으로 돌아갑니다.";
+    }
+    sheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { try { input.focus(); input.select(); } catch (err) {} }, 60);
+  }
+
+  function closeSheet() {
+    var sheet = document.getElementById("bsheet");
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.style.overflow = "";
+    bsWho = null;
+    if (bsLastFocus && bsLastFocus.focus) { try { bsLastFocus.focus(); } catch (err) {} }
+    bsLastFocus = null;
+  }
+
+  function saveSheet(text) {
+    var who = bsWho;
+    if (!who) return;
+    var day = todayKey();
+    if (!doc.dailyTodos) doc.dailyTodos = {};
+    if (!doc.dailyTodos[day]) doc.dailyTodos[day] = {};
+    var v = String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, 40);
+    var back = !v || v === defaultDaily(who);
+    doc.dailyTodos[day][who] = { text: back ? "" : v, by: me, at: Date.now() };
+    closeSheet();
+    touch();
+    var btn = document.querySelector('.bubble[data-bub="' + who + '"]');
+    if (btn) {
+      btn.classList.remove("is-flash");
+      void btn.offsetWidth;
+      btn.classList.add("is-flash");
+      setTimeout(function () { btn.classList.remove("is-flash"); }, 1200);
+    }
+  }
+
   function updateCounts() {
     Array.prototype.forEach.call(document.querySelectorAll(".groupblock"), function (g) {
       var gid = g.getAttribute("data-group");
@@ -1923,6 +2184,7 @@
     LIST_KEYS.forEach(renderList);
     renderRows();
     renderMemo();
+    renderDaily();
     updateCounts();
   }
 
@@ -2028,6 +2290,35 @@
     /* author chips */
     Array.prototype.forEach.call(document.querySelectorAll("[data-by]"), function (b) {
       b.addEventListener("click", function () { setMe(b.getAttribute("data-by")); });
+    });
+
+    /* 말풍선 : 누르면 편집 시트 */
+    Array.prototype.forEach.call(document.querySelectorAll(".bubble"), function (b) {
+      b.addEventListener("click", function () { openSheet(b.getAttribute("data-bub")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-bs-close]"), function (b) {
+      b.addEventListener("click", closeSheet);
+    });
+    var bsSave = document.getElementById("bs-save");
+    if (bsSave) bsSave.addEventListener("click", function () {
+      var input = document.getElementById("bs-input");
+      saveSheet(input ? input.value : "");
+    });
+    var bsDefault = document.getElementById("bs-default");
+    if (bsDefault) bsDefault.addEventListener("click", function () {
+      var input = document.getElementById("bs-input");
+      if (input && bsWho) input.value = defaultDaily(bsWho);
+      if (input) input.focus();
+    });
+    document.addEventListener("keydown", function (e) {
+      var sheet = document.getElementById("bsheet");
+      if (!sheet || sheet.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        var input = document.getElementById("bs-input");
+        saveSheet(input ? input.value : "");
+      }
     });
 
     /* calendar days (delegated) */
