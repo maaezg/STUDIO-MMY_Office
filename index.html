@@ -1494,6 +1494,7 @@
 
   /* ---------------- default content (deterministic ids) ---------------- */
   var CAL = {
+    13: { t: "18:00 세민 커플 집들이", w: "일", by: A, at: 1 },
     18: { t: "숙소선택", k: "stay", w: "금",
           d: "L7 해운대와 신라스테이 해운대 중 한 곳을 고릅니다. 12/22 00:00 전이면 둘 다 무료로 취소됩니다.",
           target: "#busan", row: "stay", go: "숙소 최종 선택 보기" },
@@ -1564,7 +1565,8 @@
     });
     var events = Object.keys(CAL).map(function (day) {
       var c = CAL[day];
-      return { id: "ev-" + day, day: parseInt(day, 10), t: c.t, k: c.k, by: "", at: 0, n: 0 };
+      /* by/at이 붙은 항목은 손으로 더한 일정처럼 지울 수 있게 남긴다 */
+      return { id: "ev-" + day, day: parseInt(day, 10), t: c.t, k: c.k, by: c.by || "", at: c.at || 0, n: 0 };
     });
     return { v: 2, memo: { text: "", by: "", at: 0 }, events: events, todos: todos, done: {}, dailyTodos: {}, at: 0 };
   }
